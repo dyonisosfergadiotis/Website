@@ -24,13 +24,13 @@
         // Apply a saved appearance before first paint (auto = follow the system).
         try { var s = localStorage.getItem('scheme'); if (s === 'light' || s === 'dark') document.documentElement.dataset.scheme = s; } catch (e) {}
     </script>
-    <link rel="stylesheet" href="css/site.css?v=20261220-modes2">
+    <link rel="stylesheet" href="css/site.css?v=20261220-icons">
     <link rel="icon" type="image/svg+xml" href="icon/favicon.svg?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png?v=3">
     <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png?v=3">
     <link rel="manifest" href="icon/site.webmanifest">
-    <script src="js/site.js?v=20261220-modes2" defer></script>
+    <script src="js/site.js?v=20261220-icons" defer></script>
 </head>
 
 <body>
@@ -88,19 +88,8 @@
                 <p class="statement-line" data-step="0.36 0.66"><span class="label">02 / 03</span><span data-de="Das Informatikstudium hat mir gezeigt, warum.">Computer science taught me why.</span></p>
                 <p class="statement-line" data-step="0.68 1"><span class="label">03 / 03</span><span data-de="Jetzt baue ich Software, die ruhig bleibt, offline funktioniert und sich selbst erklärt.">Now I build software that stays calm, works offline and explains itself.</span></p>
                 <!-- Visuals under the sentences, Apple flavoured -->
-                <div class="viz viz-alert" data-step="0 0.34" aria-hidden="true">
-                    <p class="viz-caption"><span class="v-before">// before</span><span class="v-after">// after</span></p>
-                    <div class="ios-alert">
-                        <div class="v-before">
-                            <strong>Cannot Connect</strong>
-                            <span>The operation couldn’t be completed. (NSURLErrorDomain error -1009.)</span>
-                        </div>
-                        <div class="v-after">
-                            <strong>You’re offline</strong>
-                            <span>Showing your last update from 09:41. It refreshes on its own once you’re back.</span>
-                        </div>
-                        <div class="ios-alert-button"><span class="v-before">OK</span><span class="v-after">Got it</span></div>
-                    </div>
+                <div class="viz viz-icons" data-step="0 0.34" aria-hidden="true">
+                    <div class="tiles"><span class="tile tile-icon" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="tile tile-icon" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1.5 2-4 2h-2"/></svg></span><span class="tile tile-icon" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4v0a2 2 0 0 1 0-4V6H3z" transform="translate(0 -1)"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span><span class="tile tile-icon" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span class="tile tile-icon" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span></div>
                 </div>
 
                 <div class="viz viz-state" data-step="0.36 0.66" aria-hidden="true">

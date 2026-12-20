@@ -24,12 +24,6 @@
     --cream: #efe3cf;
     --tone: #6e4a32;
     --tone-dark: var(--cream);
-    /* iOS alert colours, light; dark values in the dark appearance below */
-    --ios-bg: rgba(242, 242, 247, 0.94);
-    --ios-text: #000;
-    --ios-sub: rgba(0, 0, 0, 0.78);
-    --ios-sep: rgba(60, 60, 67, 0.29);
-    --ios-blue: #007aff;
     --accent: var(--tone);
 
     --gutter: clamp(20px, 4vw, 56px);
@@ -44,11 +38,6 @@
 /* Dark appearance: the light blocks turn dark too. Follows the system
    unless the visitor picks sun or moon (data-scheme on <html>). */
 :root[data-scheme="dark"] {
-    --ios-bg: rgba(44, 44, 46, 0.9);
-    --ios-text: #fff;
-    --ios-sub: rgba(255, 255, 255, 0.86);
-    --ios-sep: rgba(255, 255, 255, 0.18);
-    --ios-blue: #0a84ff;
     --tone: var(--tone-dark);
     --paper: #141416;
     --paper-2: #1f1f22;
@@ -64,11 +53,6 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-scheme="light"]) {
-        --ios-bg: rgba(44, 44, 46, 0.9);
-        --ios-text: #fff;
-        --ios-sub: rgba(255, 255, 255, 0.86);
-        --ios-sep: rgba(255, 255, 255, 0.18);
-        --ios-blue: #0a84ff;
         --tone: var(--tone-dark);
         --paper: #141416;
         --paper-2: #1f1f22;
@@ -779,7 +763,6 @@ ol {
     gap: 16px;
 }
 
-.viz-alert { --t: clamp(0, (var(--p) - 0.12) / 0.1, 1); }
 .viz-state { --t: clamp(0, (var(--p) - 0.47) / 0.08, 1); }
 
 .viz .v-before { opacity: calc(1 - var(--t)); }
@@ -794,57 +777,29 @@ ol {
 }
 
 .viz-caption > span,
-.ios-alert > .v-before,
-.ios-alert > .v-after,
-.ios-alert-button > span,
 .x-flip > span,
 .preview > span {
     grid-area: 1 / 1;
 }
 
-/* iOS alert, as UIAlertController draws it in dark mode */
-.ios-alert {
-    display: grid;
-    width: 270px;
-    overflow: hidden;
-    border-radius: 14px;
-    background: var(--ios-bg);
-    box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.45), inset 0 0 0 0.5px var(--ios-sep);
-    text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-    letter-spacing: -0.01em;
-    scale: calc(0.96 + var(--t) * 0.04);
+/* Support: the everyday tools of the job, floating */
+.tiles {
+    display: flex;
+    gap: clamp(14px, 3vw, 36px);
 }
 
-.ios-alert > div:not(.ios-alert-button) {
-    display: grid;
-    gap: 4px;
-    padding: 19px 16px 18px;
+.tile-icon {
+    width: clamp(52px, 6vw, 80px);
+    border-radius: 24%;
+    color: color-mix(in srgb, currentColor 60%, transparent);
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+    rotate: calc(sin(var(--p) * 9rad + var(--i) * 0.8rad) * 6deg);
 }
 
-.ios-alert strong {
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--ios-text);
-}
-
-.ios-alert span {
-    font-size: 13px;
-    line-height: 1.35;
-    color: var(--ios-sub);
-}
-
-.ios-alert-button {
-    grid-row: 2;
-    display: grid;
-    padding: 11px;
-    border-top: 0.5px solid var(--ios-sep);
-}
-
-.ios-alert-button span {
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--ios-blue);
+.tile-icon svg {
+    width: 44%;
+    height: 44%;
 }
 
 /* SwiftUI state: the code on the left, its rendered view on the right */
@@ -944,7 +899,7 @@ ol {
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    translate: 0 calc(sin(var(--p) * 14rad + var(--i) * 1.3rad) * 6px);
+    translate: 0 calc(sin(var(--p) * 14rad + var(--i) * 1.3rad) * 10px);
 }
 
 .tile-app {
