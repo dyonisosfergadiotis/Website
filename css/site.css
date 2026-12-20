@@ -631,7 +631,7 @@ ol {
 .cv-grid {
     display: grid;
     grid-template-columns: 1.1fr 1fr 1fr;
-    gap: clamp(32px, 5vh, 48px) clamp(32px, 4vw, 64px);
+    gap: clamp(24px, 4vh, 44px) clamp(32px, 4vw, 64px);
 }
 
 .cv-intro {
@@ -680,7 +680,7 @@ ol {
 }
 
 .cv-row {
-    padding: 14px 0 16px;
+    padding: 12px 0 13px;
     border-top: 1px solid var(--line);
 }
 
