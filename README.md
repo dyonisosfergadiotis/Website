@@ -17,7 +17,7 @@ pages. The CV section prints as a clean one-page PDF ("Save as PDF").
 
 Scroll choreography is declared in HTML and driven by `js/site.js`:
 `data-scene` (pinned section, exposes `--p`), `data-step`, `data-show`, `data-flow`,
-`data-words`, `data-focus` and `data-theme`. Everything respects reduced motion.
+`data-focus` and `data-theme`. Everything respects reduced motion.
 
 ## Structure
 

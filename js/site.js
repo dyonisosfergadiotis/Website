@@ -5,7 +5,6 @@
  *   [data-step="a b"]   Inside a scene: fades/flows in and out between scene progress a and b.
  *   [data-flow]         Anywhere: flows in from below and out to the top as it crosses the viewport.
  *   [data-speed="0.2"]  Parallax drift relative to the viewport centre.
- *   [data-words]        Text whose words light up one by one (inside a scene: by scene progress).
  *   [data-show="a b"]   Inside a scene: visible between a and b with a short cross-fade (screens).
  *   [data-focus]        Fades and settles as it nears the horizontal/vertical centre (track panels).
  *   [data-theme]        Full-page block colour; the navigation bar adapts to it.
@@ -33,18 +32,9 @@
     const themed = [...document.querySelectorAll('[data-theme]')];
     const nav = document.querySelector('.nav');
 
-    // Split [data-words] into spans once.
-    const wordBlocks = [...document.querySelectorAll('[data-words]')].map((el) => {
-        const words = el.textContent.trim().split(/\s+/);
-        el.setAttribute('aria-label', el.textContent.trim());
-        el.innerHTML = words.map((word) => `<span aria-hidden="true">${word}</span>`).join(' ');
-        return { el, spans: [...el.children], scene: el.closest('[data-scene]') };
-    });
-
     if (reduced) {
         root.classList.add('reduced');
         scenes.forEach((scene) => scene.style.setProperty('--p', '1'));
-        wordBlocks.forEach(({ spans }) => spans.forEach((span) => span.classList.add('lit')));
     }
 
     const progressOf = new Map();
@@ -119,20 +109,6 @@
             const rect = el.parentElement.getBoundingClientRect();
             const centre = rect.top + rect.height / 2 - vh / 2;
             el.style.transform = `translate3d(0, ${(centre * -Number(el.dataset.speed)).toFixed(1)}px, 0)`;
-        });
-
-        wordBlocks.forEach(({ el, spans, scene }) => {
-            let p;
-            if (scene) {
-                p = progressOf.get(scene) ?? 0;
-                const range = (el.dataset.words || '0 1').split(' ').map(Number);
-                p = clamp((p - range[0]) / (range[1] - range[0]));
-            } else {
-                const rect = el.getBoundingClientRect();
-                p = clamp((vh * 0.85 - rect.top) / (rect.height + vh * 0.35));
-            }
-            const lit = Math.round(p * spans.length);
-            spans.forEach((span, index) => span.classList.toggle('lit', index < lit));
         });
     }
 

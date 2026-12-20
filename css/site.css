@@ -159,16 +159,6 @@ ol {
     color: var(--snow-2);
 }
 
-/* Words that light up while scrolling */
-[data-words] span {
-    opacity: 0.16;
-    transition: opacity 0.35s ease;
-}
-
-[data-words] span.lit {
-    opacity: 1;
-}
-
 /* --------------------------------------------------------------------------
    Navigation – text only, adapts to the block below it
    -------------------------------------------------------------------------- */
@@ -519,22 +509,31 @@ ol {
     to { transform: translateY(28px); }
 }
 
-/* Statement */
+/* Statement: one sentence at a time, flowing in and out */
 .statement .stage {
     display: grid;
     place-items: center;
     padding: 0 var(--gutter);
 }
 
-.statement p {
+.statement-line {
+    grid-area: 1 / 1;
     max-width: 1100px;
-    font-size: clamp(1.8rem, 4.2vw, 3.9rem);
+    font-size: clamp(2.2rem, 5.6vw, 5.4rem);
     font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -0.04em;
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    text-align: center;
+    text-wrap: balance;
 }
 
-.statement .label {
+.statement-line .label {
+    display: block;
+    margin-bottom: 28px;
+    letter-spacing: 0.08em;
+}
+
+.statement > .stage > .label {
     position: absolute;
     top: 12vh;
     left: var(--gutter);
@@ -964,7 +963,7 @@ ol {
     align-content: center;
 }
 
-.p-statement p {
+.p-statement p:not(.label) {
     max-width: 1100px;
     font-size: clamp(1.8rem, 4.4vw, 4rem);
     font-weight: 600;
