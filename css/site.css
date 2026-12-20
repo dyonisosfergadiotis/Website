@@ -189,9 +189,9 @@ ol {
     color: var(--ink-2);
 }
 
-/* Section labels read like Xcode MARK comments */
+/* Section labels read like code comments */
 .label.comment::before {
-    content: "// MARK: - ";
+    content: "// ";
     color: var(--tone);
 }
 
