@@ -12,12 +12,12 @@
     <meta property="og:image" content="https://dyonisosfergadiotis.de/assets/dyonisos-fergadiotis-960.jpg">
     <title>Dyonisos Fergadiotis – CV</title>
 
-    <link rel="stylesheet" href="css/site.css?v=20261220-cv2">
+    <link rel="stylesheet" href="css/site.css?v=20261220-cv3">
     <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png">
     <link rel="manifest" href="icon/site.webmanifest">
-    <script src="js/site.js?v=20261220-cv2" defer></script>
+    <script src="js/site.js?v=20261220-cv3" defer></script>
 </head>
 
 <body>
@@ -66,8 +66,8 @@
             </div>
         </section>
 
-        <!-- 3 · CV -->
-        <section class="block" id="cv" data-theme="light">
+        <!-- 3 · CV: everything at a glance -->
+        <section class="block cv" id="cv" data-theme="light">
             <div class="wrap">
                 <div class="print-only print-header">
                     <div>
@@ -78,97 +78,66 @@
                     <img src="assets/dyonisos-fergadiotis-960.jpg" alt="">
                 </div>
 
-                <div class="cv-head">
-                    <h2 class="headline" data-flow>Curriculum<br>Vitae</h2>
-                    <div class="actions" data-flow>
-                        <button class="pill" type="button" data-print>Save as PDF <span aria-hidden="true">↓</span></button>
-                        <a class="pill" href="https://www.linkedin.com/in/dyonisosfergadiotis/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                <div class="cv-grid">
+                    <div class="cv-intro" data-flow>
+                        <h2 class="cv-title">Curriculum<br>Vitae</h2>
+                        <p class="cv-profile">Detail-minded and calm under pressure. I listen closely, turn recurring problems into clear processes and ship native software with care for accessibility and reliability.</p>
+                        <div class="cv-actions">
+                            <button class="pill" type="button" data-print>Save as PDF <span aria-hidden="true">↓</span></button>
+                            <a class="pill" href="https://www.linkedin.com/in/dyonisosfergadiotis/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                        </div>
                     </div>
-                </div>
 
-                <div class="cv-group">
-                    <h3 class="label" data-flow>Profile</h3>
-                    <p class="lead" data-flow>Detail-minded and calm under pressure. I listen closely, turn recurring problems into clear processes and ship native software with care for accessibility and reliability.</p>
-                </div>
-
-                <div class="cv-group">
-                    <h3 class="label" data-flow>Experience</h3>
-                    <div>
-                        <article class="cv-row" data-flow>
+                    <section class="cv-col" data-flow aria-labelledby="cv-experience">
+                        <h3 class="label" id="cv-experience">Experience</h3>
+                        <article class="cv-row">
                             <time>2025 – today</time>
-                            <div>
-                                <h3>Working Student, Service Desk &amp; 2nd Level</h3>
-                                <p>Handling support requests, solving incidents beyond the first level and working with colleagues to keep operations stable.</p>
-                            </div>
+                            <h4>Working Student · Service Desk &amp; 2nd Level</h4>
+                            <p>Support requests, incidents beyond first level, stable operations.</p>
                         </article>
-                        <article class="cv-row" data-flow>
+                        <article class="cv-row">
                             <time>2021 – 2025</time>
-                            <div>
-                                <h3>Retail &amp; Hospitality · REWE, Aramark</h3>
-                                <p>Customer communication, reliability in busy shifts and a sense for what people actually need.</p>
-                            </div>
+                            <h4>Retail &amp; Hospitality · REWE, Aramark</h4>
+                            <p>Customer communication and reliability in busy shifts.</p>
                         </article>
-                        <article class="cv-row" data-flow>
+                        <article class="cv-row">
                             <time>Ongoing</time>
-                            <div>
-                                <h3>Independent app development</h3>
-                                <p>Designing and building native apps for iPhone, Mac and Apple Watch with Swift and SwiftUI.</p>
-                            </div>
+                            <h4>Independent app development</h4>
+                            <p>Native apps for iPhone, Mac and Apple Watch in Swift and SwiftUI.</p>
                         </article>
-                    </div>
-                </div>
+                    </section>
 
-                <div class="cv-group">
-                    <h3 class="label" data-flow>Education</h3>
-                    <div>
-                        <article class="cv-row" data-flow>
+                    <section class="cv-col" data-flow aria-labelledby="cv-education">
+                        <h3 class="label" id="cv-education">Education</h3>
+                        <article class="cv-row">
                             <time>2022 – today</time>
-                            <div>
-                                <h3>B.Sc. Computer Science · TU Dortmund</h3>
-                                <p>Software engineering, algorithms and data structures, business administration.</p>
-                            </div>
+                            <h4>B.Sc. Computer Science · TU Dortmund</h4>
+                            <p>Software engineering, algorithms and data structures, business administration.</p>
                         </article>
-                        <article class="cv-row" data-flow>
+                        <article class="cv-row">
                             <time>2022</time>
-                            <div>
-                                <h3>Abitur · Phoenix-Gymnasium</h3>
-                                <p>General university entrance qualification.</p>
-                            </div>
+                            <h4>Abitur · Phoenix-Gymnasium</h4>
+                            <p>General university entrance qualification.</p>
                         </article>
-                    </div>
-                </div>
+                    </section>
 
-                <div class="cv-group">
-                    <h3 class="label" data-flow>Skills</h3>
-                    <div class="cv-skills">
-                        <div data-flow>
-                            <h3>Apple platforms</h3>
-                            <ul>
-                                <li>Swift &amp; SwiftUI</li>
-                                <li>SwiftData &amp; CloudKit</li>
-                                <li>WidgetKit, App Intents</li>
-                                <li>ActivityKit, Foundation Models</li>
-                            </ul>
+                    <section class="cv-skills" data-flow aria-labelledby="cv-skills">
+                        <h3 class="label" id="cv-skills">Skills</h3>
+                        <div class="cv-skill-groups">
+                            <div>
+                                <h4>Apple platforms</h4>
+                                <p>Swift, SwiftUI, SwiftData, CloudKit, WidgetKit, App Intents, ActivityKit</p>
+                            </div>
+                            <div>
+                                <h4>Support &amp; operations</h4>
+                                <p>1st &amp; 2nd level support, incident handling, user communication, process improvement</p>
+                            </div>
+                            <div>
+                                <h4>Way of working</h4>
+                                <p>Understand the real problem, design for clarity, build accessibly, iterate on feedback</p>
+                            </div>
                         </div>
-                        <div data-flow>
-                            <h3>Support &amp; operations</h3>
-                            <ul>
-                                <li>1st &amp; 2nd level support</li>
-                                <li>Incident handling</li>
-                                <li>User communication</li>
-                                <li>Process improvement</li>
-                            </ul>
-                        </div>
-                        <div data-flow>
-                            <h3>Way of working</h3>
-                            <ul>
-                                <li>Understand the real problem</li>
-                                <li>Design for clarity</li>
-                                <li>Build native &amp; accessible</li>
-                                <li>Iterate on feedback</li>
-                            </ul>
-                        </div>
-                    </div>
+                    </section>
                 </div>
             </div>
         </section>
