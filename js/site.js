@@ -138,6 +138,19 @@
         toggle?.setAttribute('aria-expanded', 'false');
     }));
 
+    // Type the surname letter by letter, once, after the page has settled.
+    document.querySelectorAll('[data-type]').forEach((el) => {
+        if (reduced) return;
+        const text = el.textContent;
+        el.textContent = '';
+        let i = 0;
+        const next = () => {
+            el.textContent = text.slice(0, ++i);
+            if (i < text.length) setTimeout(next, 70 + Math.random() * 70);
+        };
+        setTimeout(next, 700);
+    });
+
     // "Save as PDF" prints the CV layout.
     document.querySelectorAll('[data-print]').forEach((button) => button.addEventListener('click', () => window.print()));
 

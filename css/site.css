@@ -432,23 +432,45 @@ ol {
     bottom: 11vh;
     z-index: 2;
     color: #fff;
-    font-size: clamp(3.2rem, 9.6vw, 10.5rem);
-    font-weight: 600;
-    line-height: 0.86;
-    letter-spacing: -0.06em;
+    font-size: clamp(3rem, 10.5vw, 12rem);
+    font-weight: 700;
+    font-stretch: condensed;
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
     white-space: nowrap;
     opacity: calc(1 - var(--p) * 2.6);
 }
 
-.hero-name span {
+.hero-name > span {
     display: block;
 }
 
-.hero-name span:first-child {
+/* Surname is typed out, in a quieter grey, with a blinking caret */
+.hero-type {
+    color: rgba(255, 255, 255, 0.42);
+}
+
+.hero-type .caret {
+    display: inline-block;
+    width: 0.035em;
+    min-width: 2px;
+    height: 0.74em;
+    margin-left: 0.06em;
+    vertical-align: 0;
+    background: #fff;
+    animation: caret 1.05s steps(1) infinite;
+}
+
+@keyframes caret {
+    50% { opacity: 0; }
+}
+
+.hero-name > span:first-child {
     transform: translateX(calc(var(--p) * -18vw));
 }
 
-.hero-name span:last-child {
+.hero-name > span:last-child {
     transform: translateX(calc(var(--p) * 12vw));
 }
 
@@ -1503,7 +1525,7 @@ ol {
 
     .hero-name {
         bottom: 13vh;
-        font-size: 15vw;
+        font-size: 16vw;
     }
 
     .hero-intro {
