@@ -478,8 +478,28 @@ ol {
     translate: 0 -50%;
 }
 
-.hero-intro .lead + p {
-    margin-top: 24px;
+.hero-roles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-roles li {
+    padding: 14px 0;
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    border-top: 1px solid var(--line-dark);
+}
+
+.hero-roles li:last-child {
+    border-bottom: 1px solid var(--line-dark);
+}
+
+.hero-place {
+    margin-top: 20px;
+    color: var(--snow-2);
 }
 
 .scroll-cue {
