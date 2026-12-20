@@ -17,7 +17,14 @@
     --snow-2: #8e8e93;
     --line: rgba(29, 29, 31, 0.12);
     --line-dark: rgba(245, 245, 247, 0.14);
-    --accent: #0a84ff;
+    /* Cream and brown from the sweater: the accent of the personal parts.
+       --tone is brown on light surfaces and cream on dark ones; filled
+       accents always pair a brown surface with cream text. */
+    --brown: #5e3d29;
+    --cream: #efe3cf;
+    --tone: #6e4a32;
+    --tone-dark: var(--cream);
+    --accent: var(--tone);
 
     --gutter: clamp(20px, 4vw, 56px);
     --max: 1280px;
@@ -31,6 +38,7 @@
 /* Dark appearance: the light blocks turn dark too. Follows the system
    unless the visitor picks sun or moon (data-scheme on <html>). */
 :root[data-scheme="dark"] {
+    --tone: var(--tone-dark);
     --paper: #141416;
     --paper-2: #1f1f22;
     --ink: #f5f5f7;
@@ -45,6 +53,7 @@
 
 @media (prefers-color-scheme: dark) {
     :root:not([data-scheme="light"]) {
+        --tone: var(--tone-dark);
         --paper: #141416;
         --paper-2: #1f1f22;
         --ink: #f5f5f7;
@@ -113,12 +122,12 @@ ol {
 }
 
 ::selection {
-    background: var(--accent);
-    color: #fff;
+    background: var(--brown);
+    color: var(--cream);
 }
 
 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--tone);
     outline-offset: 4px;
 }
 
@@ -183,7 +192,7 @@ ol {
 /* Section labels read like Xcode MARK comments */
 .label.comment::before {
     content: "// MARK: - ";
-    opacity: 0.55;
+    color: var(--tone);
 }
 
 [data-theme="dark"] .label,
@@ -284,6 +293,7 @@ ol {
 
 .nav-links a::after {
     content: "";
+    color: var(--tone);
     position: absolute;
     right: 0;
     bottom: -4px;
@@ -337,17 +347,54 @@ ol {
     height: 13px;
 }
 
-.scheme button {
-    padding: 4px 7px;
-}
-
 .seg button:hover {
     opacity: 0.9;
 }
 
 .seg button[aria-pressed="true"] {
     opacity: 1;
-    background: color-mix(in srgb, currentColor 14%, transparent);
+    color: var(--cream);
+    background: var(--brown);
+}
+
+/* Appearance: one button that cycles auto (half moon) → sun → moon */
+.scheme-toggle {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    opacity: 0.8;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+    transition: opacity 0.25s ease, box-shadow 0.3s ease;
+}
+
+.scheme-toggle:hover {
+    opacity: 1;
+    box-shadow: inset 0 0 0 1px var(--tone);
+}
+
+.scheme-toggle svg {
+    display: none;
+    grid-area: 1 / 1;
+    width: 15px;
+    height: 15px;
+    animation: scheme-in 0.45s var(--out);
+}
+
+.scheme-toggle[data-mode="auto"] .i-auto,
+.scheme-toggle[data-mode="light"] .i-light,
+.scheme-toggle[data-mode="dark"] .i-dark {
+    display: block;
+}
+
+@keyframes scheme-in {
+    from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
 }
 
 .nav-toggle {
@@ -368,6 +415,11 @@ ol {
     position: relative;
     min-height: 100vh;
     padding: clamp(96px, 14vh, 160px) var(--gutter);
+}
+
+[data-theme="dark"],
+.nav[data-on="dark"] {
+    --tone: var(--tone-dark);
 }
 
 [data-theme="dark"] {
@@ -456,14 +508,12 @@ ol {
 }
 
 .pill:hover {
-    background: var(--ink);
-    color: var(--paper);
+    border-color: var(--brown);
+    background: var(--brown);
+    color: var(--cream);
 }
 
-[data-theme="dark"] .pill:hover {
-    background: var(--snow);
-    color: var(--night);
-}
+
 
 .status {
     display: inline-flex;
@@ -551,33 +601,6 @@ ol {
     display: block;
 }
 
-/* A line of SwiftUI above the name, in Xcode's dark colours: it is typed,
-   then the name "renders" like a live preview */
-.hero-name > small {
-    display: block;
-    margin-bottom: 1.4em;
-    font-family: var(--mono);
-    font-size: clamp(0.8rem, 1.05vw, 1rem);
-    font-weight: 400;
-    line-height: 1.4;
-    letter-spacing: 0;
-    text-transform: none;
-    color: rgba(255, 255, 255, 0.62);
-}
-
-.swift .sw-type { color: #d0a8ff; }
-.swift .sw-str { color: #fc6a5d; }
-.swift .sw-fn { color: #a167e6; }
-.swift .sw-punc { color: rgba(255, 255, 255, 0.72); }
-
-.hero-name > span {
-    transition: opacity 0.35s ease;
-}
-
-.hero-name.is-awaiting > span {
-    opacity: 0;
-}
-
 /* Surname is typed out, in a quieter grey, with a blinking caret */
 .hero-type {
     color: rgba(255, 255, 255, 0.42);
@@ -585,12 +608,12 @@ ol {
 
 .caret {
     display: inline-block;
+    background: var(--tone);
     width: 0.035em;
     min-width: 2px;
     height: 0.74em;
     margin-left: 0.06em;
     vertical-align: 0;
-    background: #fff;
     animation: caret 1.05s steps(1) infinite;
 }
 
@@ -645,6 +668,16 @@ ol {
     line-height: 1.2;
     letter-spacing: -0.025em;
     border-top: 1px solid var(--line-dark);
+}
+
+.hero-roles li::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin: 0 14px 0.18em 0;
+    border-radius: 50%;
+    background: var(--tone);
 }
 
 .hero-roles li:last-child {
@@ -705,6 +738,7 @@ ol {
 
 .statement-line .label {
     display: block;
+    color: var(--tone);
     margin-bottom: 28px;
     letter-spacing: 0.08em;
 }
@@ -715,55 +749,190 @@ ol {
     left: var(--gutter);
 }
 
-/* Statement ribbon: icons travel along with the sentences –
-   grey support and CS symbols first, the colourful apps last */
-.ribbon {
+/* Visuals under the statement: each belongs to one sentence and fades with
+   it (data-step); inside, a local progress --t is derived from the scene's
+   --p, so the switch happens while the sentence is on screen. */
+.viz {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 11vh;
+    left: 50%;
+    bottom: 8vh;
+    width: min(620px, 90vw);
+    translate: -50% 0;
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+}
+
+.viz-alert { --t: clamp(0, (var(--p) - 0.12) / 0.1, 1); }
+.viz-state { --t: clamp(0, (var(--p) - 0.47) / 0.08, 1); }
+
+.viz .v-before { opacity: calc(1 - var(--t)); }
+.viz .v-after { opacity: var(--t); }
+
+.viz-caption {
+    display: grid;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--tone);
+}
+
+.viz-caption > span,
+.ios-alert > .v-before,
+.ios-alert > .v-after,
+.ios-alert-button > span,
+.x-flip > span,
+.preview > span {
+    grid-area: 1 / 1;
+}
+
+/* iOS alert, as UIAlertController draws it in dark mode */
+.ios-alert {
+    display: grid;
+    width: 270px;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    border-radius: 14px;
+    background: rgba(44, 44, 46, 0.86);
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+    letter-spacing: -0.01em;
+    scale: calc(0.96 + var(--t) * 0.04);
 }
 
-.ribbon-track {
-    display: flex;
-    width: max-content;
-    /* group centres line up with the sentence centres (p ≈ .17, .51, .84) */
-    transform: translate3d(calc((var(--p) - 0.17) / 0.67 * -200vw), 0, 0);
-    will-change: transform;
+.ios-alert > div:not(.ios-alert-button) {
+    display: grid;
+    gap: 4px;
+    padding: 19px 16px 18px;
 }
 
-.ribbon-group {
+.ios-alert strong {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ios-alert span {
+    font-size: 13px;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.ios-alert-button {
+    grid-row: 2;
+    display: grid;
+    padding: 11px;
+    border-top: 0.5px solid rgba(255, 255, 255, 0.18);
+}
+
+.ios-alert-button span {
+    font-size: 17px;
+    font-weight: 600;
+    color: #0a84ff;
+}
+
+/* SwiftUI state: the code on the left, its rendered view on the right */
+.viz-state-row {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: clamp(16px, 3vw, 40px);
-    width: 100vw;
-    height: 150px;
+    gap: 18px;
+}
+
+.xcode {
+    margin: 0;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: #1f1f24;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.86);
+    text-align: left;
+    white-space: pre;
+}
+
+.x-kw { color: #fc5fa3; font-weight: 600; }
+.x-type { color: #d0a8ff; }
+.x-str { color: #fc6a5d; }
+.x-fn { color: #67b7a4; }
+
+.x-flip {
+    display: inline-grid;
+    padding: 0 3px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--cream) calc(var(--t) * 22%), transparent);
+}
+
+.viz-arrow {
+    flex: none;
+    width: 34px;
+    height: 1px;
+    background: var(--tone);
+    position: relative;
+}
+
+.viz-arrow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -3px;
+    border: 3.5px solid transparent;
+    border-left: 6px solid var(--tone);
+    border-right: 0;
+}
+
+.preview {
+    display: grid;
+    place-items: center;
+    width: 132px;
+    height: 132px;
+    border-radius: 30px;
+    background: #000;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 24px 50px -20px rgba(0, 0, 0, 0.8);
+}
+
+.preview-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.preview-chip.is-on {
+    background: var(--brown);
+    color: var(--cream);
+}
+
+.preview-chip svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* The apps, standing in a glass dock */
+.dock {
+    display: flex;
+    gap: clamp(14px, 2.4vw, 24px);
+    padding: 14px 18px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
 .tile {
     display: grid;
     place-items: center;
-    width: clamp(56px, 6vw, 84px);
     aspect-ratio: 1;
-    border-radius: 24%;
-    color: var(--snow-2);
-    background: rgba(245, 245, 247, 0.05);
-    box-shadow: inset 0 0 0 1px var(--line-dark);
-    translate: 0 calc(sin(var(--p) * 14rad + var(--i) * 1.3rad) * 18px);
-    rotate: calc(sin(var(--p) * 9rad + var(--i) * 0.8rad) * 6deg);
-}
-
-.tile svg {
-    width: 44%;
-    height: 44%;
+    translate: 0 calc(sin(var(--p) * 14rad + var(--i) * 1.3rad) * 6px);
 }
 
 .tile-app {
-    width: clamp(64px, 7.5vw, 104px);
+    width: clamp(54px, 6vw, 76px);
     background: none;
     box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.6);
 }
@@ -843,7 +1012,7 @@ ol {
     margin-bottom: 4px;
     font-family: var(--mono);
     font-size: 0.75rem;
-    color: var(--ink-2);
+    color: var(--tone);
 }
 
 .cv-row .cv-org {
@@ -1045,7 +1214,7 @@ ol {
 
 .contact-links a:hover {
     padding-left: 18px;
-    color: var(--accent);
+    color: var(--tone);
 }
 
 .contact-links a span:last-child {
@@ -1088,11 +1257,7 @@ ol {
 }
 
 .footer a:hover {
-    color: var(--ink);
-}
-
-[data-theme="dark"] .footer a:hover {
-    color: var(--snow);
+    color: var(--tone);
 }
 
 /* Legal pages: plain, readable text */
@@ -1681,7 +1846,7 @@ ol {
 
 @media (max-width: 820px) {
     /* Lighter effects while scrolling on phones: no live blur under the
-       nav, no mask over the moving ribbon */
+       nav */
     .nav::before {
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
@@ -1695,13 +1860,33 @@ ol {
         background: color-mix(in srgb, var(--night) 92%, transparent);
     }
 
-    .ribbon {
-        -webkit-mask-image: none;
-        mask-image: none;
+    /* Code above, its rendered view below */
+    .viz-state-row {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .xcode {
+        padding: 12px 14px;
+        font-size: 10.5px;
+    }
+
+    .viz-arrow {
+        display: none;
+    }
+
+    .preview {
+        width: 100%;
+        height: 64px;
+        border-radius: 18px;
     }
 
     .nav-toggle {
         display: block;
+    }
+
+    .nav-end {
+        gap: 12px;
     }
 
     .nav-links {
@@ -1723,20 +1908,6 @@ ol {
     .nav[data-on="dark"] .nav-links {
         background: var(--night);
         color: var(--snow);
-    }
-
-    .nav-links .scheme {
-        align-self: flex-start;
-        margin-top: 14px;
-    }
-
-    .nav-links .scheme button {
-        padding: 7px 12px;
-    }
-
-    .nav-links .scheme svg {
-        width: 16px;
-        height: 16px;
     }
 
     .nav-links.nav-static {

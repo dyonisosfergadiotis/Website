@@ -182,19 +182,17 @@
         toggle?.setAttribute('aria-expanded', 'false');
     }));
 
-    // Hero: a line of SwiftUI is typed token by token, the first name appears
-    // as its "preview", then the surname is typed. The caret follows along.
+    // Hero: the first name stands, the surname is typed after it.
+    // A typer may hold coloured [data-tok] tokens; the caret follows along.
     const typers = [...document.querySelectorAll('[data-type]')]
         .sort((x, y) => Number(x.dataset.type) - Number(y.dataset.type));
     const caret = document.querySelector('.caret');
-    const heroName = document.querySelector('.hero-name');
     if (typers.length && !reduced) {
         const tokens = typers.map((el) => {
             const parts = el.querySelectorAll('[data-tok]');
             return (parts.length ? [...parts] : [el]).map((tok) => [tok, tok.textContent]);
         });
         tokens.flat().forEach(([tok]) => { tok.textContent = ''; });
-        heroName?.classList.add('is-awaiting');
         const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         (async () => {
             for (let n = 0; n < typers.length; n += 1) {
@@ -206,10 +204,6 @@
                         tok.textContent = text.slice(0, i);
                         await wait(45 + Math.random() * 55);
                     }
-                }
-                if (n === 0) {
-                    await wait(260);
-                    heroName?.classList.remove('is-awaiting');
                 }
             }
         })();
@@ -253,6 +247,7 @@
             if (el._target) el._target = el.textContent;
         });
         document.documentElement.lang = lang;
+        root.dispatchEvent(new Event('langchange'));
         document.querySelectorAll('[data-lang]').forEach((button) => {
             button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
         });
@@ -266,19 +261,36 @@
         button.addEventListener('click', () => setLang(button.dataset.lang));
     });
 
-    // Appearance: sun, moon or auto (follow the system, the default).
-    const schemeButtons = document.querySelectorAll('[data-scheme-set]');
+    // Appearance: one button cycles auto (follow the system) → light → dark.
+    const schemeToggle = document.querySelector('[data-scheme-toggle]');
+    const schemeOrder = ['auto', 'light', 'dark'];
+    const schemeNames = {
+        en: { auto: 'automatic', light: 'light', dark: 'dark' },
+        de: { auto: 'automatisch', light: 'hell', dark: 'dunkel' },
+    };
+    const labelScheme = () => {
+        if (!schemeToggle) return;
+        const lang = root.lang === 'de' ? 'de' : 'en';
+        const text = `${lang === 'de' ? 'Darstellung' : 'Appearance'}: ${schemeNames[lang][schemeToggle.dataset.mode]}`;
+        schemeToggle.setAttribute('aria-label', text);
+        schemeToggle.title = text;
+    };
     const setScheme = (scheme) => {
-        if (scheme === 'auto') delete document.documentElement.dataset.scheme;
-        else document.documentElement.dataset.scheme = scheme;
-        schemeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.schemeSet === scheme)));
+        if (scheme === 'auto') delete root.dataset.scheme;
+        else root.dataset.scheme = scheme;
+        if (schemeToggle) schemeToggle.dataset.mode = scheme;
+        labelScheme();
         try {
             if (scheme === 'auto') localStorage.removeItem('scheme');
             else localStorage.setItem('scheme', scheme);
         } catch (e) { /* private mode */ }
     };
-    setScheme(document.documentElement.dataset.scheme || 'auto');
-    schemeButtons.forEach((button) => button.addEventListener('click', () => setScheme(button.dataset.schemeSet)));
+    setScheme(root.dataset.scheme || 'auto');
+    root.addEventListener('langchange', labelScheme);
+    schemeToggle?.addEventListener('click', () => {
+        const next = schemeOrder[(schemeOrder.indexOf(schemeToggle.dataset.mode) + 1) % schemeOrder.length];
+        setScheme(next);
+    });
 
     // "Save as PDF" prints the CV layout.
     document.querySelectorAll('[data-print]').forEach((button) => button.addEventListener('click', () => window.print()));

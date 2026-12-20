@@ -24,13 +24,13 @@
         // Apply a saved appearance before first paint (auto = follow the system).
         try { var s = localStorage.getItem('scheme'); if (s === 'light' || s === 'dark') document.documentElement.dataset.scheme = s; } catch (e) {}
     </script>
-    <link rel="stylesheet" href="css/site.css?v=20261220-perf2">
-    <link rel="icon" type="image/svg+xml" href="icon/favicon.svg?v=2">
-    <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png?v=2">
-    <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png?v=2">
+    <link rel="stylesheet" href="css/site.css?v=20261220-viz3">
+    <link rel="icon" type="image/svg+xml" href="icon/favicon.svg?v=3">
+    <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png?v=3">
+    <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png?v=3">
     <link rel="manifest" href="icon/site.webmanifest">
-    <script src="js/site.js?v=20261220-perf2" defer></script>
+    <script src="js/site.js?v=20261220-viz3" defer></script>
 </head>
 
 <body>
@@ -42,12 +42,8 @@
             <nav class="nav-links" id="nav-links" aria-label="Sections">
                 <a href="#cv" data-de="Lebenslauf">CV</a>
                 <a href="#contact" data-de="Kontakt">Contact</a>
-                <div class="seg scheme" role="group" aria-label="Appearance">
-                    <button type="button" data-scheme-set="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg></button>
-                    <button type="button" data-scheme-set="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8 5.6 5.6 0 1 0 13.2 10.1z"/></svg></button>
-                    <button type="button" data-scheme-set="auto" aria-pressed="true" aria-label="Automatic" title="Automatic"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2z" fill="currentColor"/></svg></button>
-                </div>
             </nav>
+            <button class="scheme-toggle" type="button" data-scheme-toggle data-mode="auto" aria-label="Appearance: automatic" title="Appearance: automatic"><svg class="i-auto" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2z" fill="currentColor"/></svg><svg class="i-light" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg><svg class="i-dark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8 5.6 5.6 0 1 0 13.2 10.1z"/></svg></button>
             <div class="seg lang" role="group" aria-label="Language">
                 <button type="button" data-lang="en" aria-pressed="true">EN</button>
                 <button type="button" data-lang="de" aria-pressed="false">DE</button>
@@ -65,7 +61,7 @@
                 </figure>
                 <div class="hero-shade" aria-hidden="true"></div>
 
-                <h1 class="hero-name" aria-label="Dyonisos Fergadiotis"><small class="swift" aria-hidden="true"><span data-type="1"><span class="sw-type" data-tok>Text</span><span class="sw-punc" data-tok>(</span><span class="sw-str" data-tok>"Dyonisos Fergadiotis"</span><span class="sw-punc" data-tok>)</span><span class="sw-punc" data-tok>.</span><span class="sw-fn" data-tok>bold</span><span class="sw-punc" data-tok>()</span></span></small><span aria-hidden="true">Dyonisos</span><span class="hero-type" aria-hidden="true"><span data-type="2">Fergadiotis</span><i class="caret"></i></span></h1>
+                <h1 class="hero-name" aria-label="Dyonisos Fergadiotis"><span aria-hidden="true">Dyonisos</span><span class="hero-type" aria-hidden="true"><span data-type="1">Fergadiotis</span><i class="caret"></i></span></h1>
 
                 <div class="hero-intro" data-step="0.45 1">
                     <ul class="hero-roles">
@@ -91,12 +87,43 @@
                 <p class="statement-line" data-step="0 0.34"><span class="label">01 / 03</span><span data-de="Der Support hat mir gezeigt, wo Software Menschen im Stich lässt.">Support taught me where software fails people.</span></p>
                 <p class="statement-line" data-step="0.36 0.66"><span class="label">02 / 03</span><span data-de="Das Informatikstudium hat mir gezeigt, warum.">Computer science taught me why.</span></p>
                 <p class="statement-line" data-step="0.68 1"><span class="label">03 / 03</span><span data-de="Jetzt baue ich Software, die ruhig bleibt, offline funktioniert und sich selbst erklärt.">Now I build software that stays calm, works offline and explains itself.</span></p>
-                <div class="ribbon" aria-hidden="true">
-                    <div class="ribbon-track">
-                        <div class="ribbon-group"><span class="tile" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="tile" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1.5 2-4 2h-2"/></svg></span><span class="tile" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4v0a2 2 0 0 1 0-4V6H3z" transform="translate(0 -1)"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></span><span class="tile" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><span class="tile" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg></span></div>
-                        <div class="ribbon-group"><span class="tile" style="--i:5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4c-2 0-3 1-3 3v2c0 1.5-1 3-2.5 3C5 12 6 13.5 6 15v2c0 2 1 3 3 3M15 4c2 0 3 1 3 3v2c0 1.5 1 3 2.5 3-1.5 0-2.5 1.5-2.5 3v2c0 2-1 3-3 3"/></svg></span><span class="tile" style="--i:6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 10 3 2.5L7 15M12 15h5"/></svg></span><span class="tile" style="--i:7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg></span><span class="tile" style="--i:8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="8" cy="18" r="2"/><circle cx="17" cy="17" r="2"/><path d="m7.8 6.6 8.3 1M6.3 8l1.4 8M10 18h5M17.6 10l-.4 5"/></svg></span><span class="tile" style="--i:9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5H7l6 7-6 7h10"/></svg></span></div>
-                        <div class="ribbon-group"><span class="tile tile-app" style="--i:10"><img src="AppIcons/NewsFeeder-current.png" alt=""></span><span class="tile tile-app" style="--i:11"><img src="AppIcons/PayScope-current.png" alt=""></span><span class="tile tile-app" style="--i:12"><img src="AppIcons/TrackSaver-current.png" alt=""></span><span class="tile tile-app" style="--i:13"><img src="AppIcons/Wetterblatt-current.png" alt=""></span></div>
+                <!-- Visuals under the sentences, Apple flavoured -->
+                <div class="viz viz-alert" data-step="0 0.34" aria-hidden="true">
+                    <p class="viz-caption"><span class="v-before">// before</span><span class="v-after">// after</span></p>
+                    <div class="ios-alert">
+                        <div class="v-before">
+                            <strong>Cannot Connect</strong>
+                            <span>The operation couldn’t be completed. (NSURLErrorDomain error -1009.)</span>
+                        </div>
+                        <div class="v-after">
+                            <strong>You’re offline</strong>
+                            <span>Showing your last update from 09:41. It refreshes on its own once you’re back.</span>
+                        </div>
+                        <div class="ios-alert-button"><span class="v-before">OK</span><span class="v-after">Got it</span></div>
                     </div>
+                </div>
+
+                <div class="viz viz-state" data-step="0.36 0.66" aria-hidden="true">
+                    <p class="viz-caption">// @State → body → view</p>
+                    <div class="viz-state-row">
+                        <pre class="xcode"><code><span class="x-kw">@State</span> <span class="x-kw">var</span> isOnline = <span class="x-flip"><span class="x-kw v-before">false</span><span class="x-kw v-after">true</span></span>
+
+<span class="x-kw">var</span> body: <span class="x-kw">some</span> <span class="x-type">View</span> {
+    <span class="x-type">Label</span>(isOnline ? <span class="x-str">"Synced"</span> : <span class="x-str">"Offline"</span>,
+          systemImage: <span class="x-fn">icon</span>)
+}</code></pre>
+                        <span class="viz-arrow"></span>
+                        <div class="preview">
+                            <span class="preview-chip v-before"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 7.5a10 10 0 0 1 14 0M5.6 10.3a6.3 6.3 0 0 1 8.8 0M8.2 13a2.6 2.6 0 0 1 3.6 0"/><path d="M3.5 3.5l13 13"/></svg>Offline</span>
+                            <span class="preview-chip is-on v-after"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15.5h8.2a3.3 3.3 0 0 0 .4-6.6A5 5 0 0 0 5 9.7a2.9 2.9 0 0 0 1 5.8z"/><path d="m7.8 11.4 1.7 1.7 3.2-3.4"/></svg>Synced</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="viz viz-dock" data-step="0.68 1" aria-hidden="true">
+                    <p class="viz-caption">// SwiftUI · SwiftData · WidgetKit</p>
+                    <div class="dock"><span class="tile tile-app" style="--i:0"><img src="AppIcons/NewsFeeder-current.png" alt=""></span><span class="tile tile-app" style="--i:1"><img src="AppIcons/PayScope-current.png" alt=""></span><span class="tile tile-app" style="--i:2"><img src="AppIcons/TrackSaver-current.png" alt=""></span><span class="tile tile-app" style="--i:3"><img src="AppIcons/Wetterblatt-current.png" alt=""></span></div>
+                </div>
                 </div>
             </div>
         </section>
