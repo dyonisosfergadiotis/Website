@@ -566,9 +566,8 @@ ol {
     height: 100%;
     will-change: transform;
     object-fit: cover;
-    object-position: 56% 28%;
-    transform: translateX(calc(var(--p) * -25vw)) scale(calc(1.08 - var(--p) * 0.08));
-    transform-origin: 56% 40%;
+    object-position: 50% 30%;
+    transform: translateX(calc(var(--p) * -25vw));
 }
 
 .hero-shade {
@@ -1825,8 +1824,8 @@ ol {
     }
 
     .hero-photo img {
-        object-position: 56% 20%;
-        transform: translateY(calc(var(--p) * -6vh)) scale(calc(1.08 - var(--p) * 0.08));
+        object-position: 50% 20%;
+        transform: translateY(calc(var(--p) * -6vh));
     }
 
     .hero-name {
