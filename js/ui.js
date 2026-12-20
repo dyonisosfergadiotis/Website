@@ -4,11 +4,22 @@
     root.classList.add('js');
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollDriven = window.CSS?.supports?.('animation-timeline: view()') && !reducedMotion;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // Navigation bar: material background + inline title once the large title scrolls away.
+    // ---------------------------------------------------------------------
+    // Navigation bar: material background, inline title, reading progress.
+    // ---------------------------------------------------------------------
     const navBar = document.querySelector('.nav-bar');
     const navToggle = document.querySelector('.nav-toggle');
     const navLinks = document.querySelector('.nav-links');
+
+    if (navBar) {
+        const progress = document.createElement('span');
+        progress.className = 'scroll-progress';
+        progress.setAttribute('aria-hidden', 'true');
+        navBar.append(progress);
+    }
 
     const updateNavBar = () => navBar?.classList.toggle('is-scrolled', window.scrollY > 24);
     updateNavBar();
@@ -28,10 +39,29 @@
         if (event.key === 'Escape') setMenu(false);
     });
 
-    // Highlight the section currently in view (the last one whose top passed 40 % of the viewport).
+    // ---------------------------------------------------------------------
+    // Sliding highlight that follows the section currently in view.
+    // ---------------------------------------------------------------------
     const sectionLinks = [...(navLinks?.querySelectorAll('a[href^="#"]') ?? [])]
         .map((link) => ({ link, section: document.querySelector(link.getAttribute('href')) }))
         .filter((item) => item.section);
+
+    let navPill;
+    if (navLinks && sectionLinks.length) {
+        navPill = document.createElement('span');
+        navPill.className = 'nav-pill';
+        navPill.setAttribute('aria-hidden', 'true');
+        navLinks.prepend(navPill);
+        navLinks.classList.add('has-pill');
+    }
+
+    const placeHighlight = (highlight, target) => {
+        if (!highlight) return;
+        highlight.classList.toggle('is-shown', Boolean(target));
+        if (!target) return;
+        highlight.style.width = `${target.offsetWidth}px`;
+        highlight.style.transform = `translateX(${target.offsetLeft}px)`;
+    };
 
     const updateActiveLink = () => {
         const line = window.innerHeight * 0.4;
@@ -40,8 +70,9 @@
         sectionLinks.forEach((item) => {
             if (item.section.getBoundingClientRect().top <= line) current = item;
         });
-        if (atBottom && sectionLinks.length) current = sectionLinks[sectionLinks.length - 1];
+        if (atBottom) current = sectionLinks[sectionLinks.length - 1];
         sectionLinks.forEach((item) => item.link.classList.toggle('active', item === current));
+        placeHighlight(navPill, current?.link);
     };
 
     if (sectionLinks.length) {
@@ -50,9 +81,11 @@
         window.addEventListener('resize', updateActiveLink);
     }
 
-    // Reveal on scroll (spring-like transition defined in CSS).
+    // ---------------------------------------------------------------------
+    // Reveal fallback for browsers without scroll-driven animations.
+    // ---------------------------------------------------------------------
     const revealItems = [...document.querySelectorAll('.reveal')];
-    if (reducedMotion || !('IntersectionObserver' in window)) {
+    if (scrollDriven || reducedMotion || !('IntersectionObserver' in window)) {
         revealItems.forEach((item) => item.classList.add('is-visible'));
     } else {
         const revealObserver = new IntersectionObserver((entries) => {
@@ -70,25 +103,68 @@
         });
     }
 
-    // Segmented pickers: <div class="segmented" data-picker="name"> with buttons carrying data-value.
+    // ---------------------------------------------------------------------
+    // Segmented pickers with a sliding thumb.
+    // <div class="segmented"> with buttons carrying data-value.
+    // ---------------------------------------------------------------------
     document.querySelectorAll('.segmented').forEach((picker) => {
         const buttons = [...picker.querySelectorAll('button')];
+        const thumb = document.createElement('span');
+        thumb.className = 'seg-thumb';
+        thumb.setAttribute('aria-hidden', 'true');
+        picker.prepend(thumb);
+        picker.classList.add('has-thumb');
+
+        const sync = () => placeHighlight(thumb, buttons.find((button) => button.getAttribute('aria-pressed') === 'true'));
+        sync();
+        window.addEventListener('resize', sync);
+        document.fonts?.ready.then(sync);
+
         buttons.forEach((button) => {
             button.addEventListener('click', () => {
                 buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+                sync();
                 picker.dispatchEvent(new CustomEvent('change', { detail: button.dataset.value }));
             });
         });
     });
 
-    // Project filter on the portfolio page.
+    // Project filter on the portfolio page, animated with a view transition.
     const projectPicker = document.querySelector('[data-picker="platform"]');
     projectPicker?.addEventListener('change', (event) => {
         const filter = event.detail;
-        document.querySelectorAll('[data-platforms]').forEach((card) => {
+        const apply = () => document.querySelectorAll('[data-platforms]').forEach((card) => {
             card.hidden = filter !== 'all' && !card.dataset.platforms.split(' ').includes(filter);
         });
+
+        if (document.startViewTransition && !reducedMotion) {
+            document.querySelectorAll('[data-platforms]').forEach((card, index) => {
+                card.style.viewTransitionName = `project-${index}`;
+            });
+            root.classList.add('in-page-transition');
+            document.startViewTransition(apply).finished.finally(() => {
+                root.classList.remove('in-page-transition');
+                document.querySelectorAll('[data-platforms]').forEach((card) => {
+                    card.style.viewTransitionName = '';
+                });
+            });
+        } else {
+            apply();
+        }
     });
+
+    // ---------------------------------------------------------------------
+    // Soft spotlight that follows the pointer across cards.
+    // ---------------------------------------------------------------------
+    if (finePointer && !reducedMotion) {
+        document.querySelectorAll('.card').forEach((card) => {
+            card.addEventListener('pointermove', (event) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+                card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+            });
+        });
+    }
 
     document.querySelectorAll('[data-year]').forEach((element) => {
         element.textContent = String(new Date().getFullYear());
