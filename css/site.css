@@ -746,10 +746,20 @@ ol {
 }
 
 .contact h2 {
-    font-size: clamp(4rem, 15vw, 15rem);
+    font-size: clamp(3.4rem, 11.5vw, 12rem);
     font-weight: 600;
-    line-height: 0.85;
-    letter-spacing: -0.065em;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+}
+
+.contact .wrap {
+    width: 100%;
+}
+
+[data-theme="dark"] .contact-links,
+[data-theme="dark"] .contact-links a {
+    border-color: var(--line-dark);
 }
 
 .contact-links {
