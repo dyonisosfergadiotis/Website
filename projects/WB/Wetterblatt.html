@@ -1,351 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f0e4">
-  <meta name="description" content="Wetterblatt is a privacy-friendly iOS weather journal with honest freshness states, offline forecasts and widgets.">
-  <meta property="og:title" content="Wetterblatt · Weather that stays honest about time.">
-  <meta property="og:image" content="../../AppIcons/Wetterblatt-current.png">
-  <title>Wetterblatt · Weather Journal</title>
-  <link rel="icon" href="../../AppIcons/Wetterblatt-current.png">
-  <link rel="apple-touch-icon" href="../../AppIcons/Wetterblatt-current.png">
-  <link rel="stylesheet" href="../../css/motion.css?v=20260629-calm-motion">
-  <style>
-    :root {
-      --paper: #f7f0e4;
-      --surface: #fbf5ea;
-      --surface-strong: #eee3cd;
-      --border: #cdbfaa;
-      --ink: #2c2218;
-      --muted: #746856;
-      --faint: #9b896f;
-      --accent: #b97a18;
-      --bg: var(--paper);
-      --text: var(--ink);
-      --line: var(--border);
-      --max: 1120px;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    :root.rain {
-      --paper: #e4ecf4;
-      --surface: #edf3f8;
-      --surface-strong: #d7e3ed;
-      --border: #9db5c8;
-      --ink: #1a2c3d;
-      --muted: #4a6578;
-      --faint: #718b9d;
-      --accent: #2f73a8;
-    }
-    :root.night {
-      --paper: #12121f;
-      --surface: #1a1a2e;
-      --surface-strong: #222238;
-      --border: #343451;
-      --ink: #eeeeF5;
-      --muted: #aaaac4;
-      --faint: #777795;
-      --accent: #7cc4ff;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      overflow-x: hidden;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
-      line-height: 1.65;
-      transition: color .25s ease, background .25s ease;
-    }
-    img { display: block; max-width: 100%; }
-    main, section, article, div { min-width: 0; }
-    a { color: inherit; }
-    button { font: inherit; }
-    :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 4px; }
-    .skip-link { position: fixed; top: 8px; left: 8px; z-index: 200; padding: 8px 12px; color: var(--paper); background: var(--ink); transform: translateY(-150%); }
-    .skip-link:focus { transform: none; }
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      min-height: 62px;
-      padding: 10px max(20px, calc((100vw - 1120px) / 2));
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      border-bottom: 1px solid var(--border);
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: blur(18px);
-    }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: Georgia, serif; font-weight: 700; text-decoration: none; }
-    .brand img { width: 40px; }
-    .nav-links { display: flex; align-items: center; gap: 24px; }
-    .nav-links a { color: var(--muted); font-size: .82rem; text-decoration: none; }
-    .nav-links a:hover { color: var(--accent); }
-    .shell { width: min(calc(100% - 40px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), var(--max)); margin: 0 auto; }
-    section { padding: clamp(76px, 10vw, 140px) 0; border-bottom: 1px solid var(--border); }
-    h1, h2, h3 { margin-top: 0; overflow-wrap: anywhere; font-family: Georgia, "Times New Roman", serif; line-height: 1.05; letter-spacing: -.025em; }
-    h1 { max-width: 760px; margin-bottom: 24px; font-size: clamp(3.4rem, 8vw, 7rem); }
-    h2 { max-width: 760px; margin-bottom: 22px; font-size: clamp(2.25rem, 5vw, 4.5rem); }
-    h3 { margin-bottom: 10px; font-size: 1.35rem; }
-    p { overflow-wrap: anywhere; color: var(--muted); }
-    .eyebrow { margin-bottom: 16px; color: var(--accent); font: 700 .72rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
-    .hero { min-height: calc(100svh - 62px); display: grid; grid-template-columns: 1fr .72fr; align-items: center; gap: clamp(48px, 8vw, 100px); }
-    .hero-copy > p:not(.eyebrow) { max-width: 620px; font-size: 1.15rem; }
-    .hero-celestial { width: min(100%, 420px); margin: 0; justify-self: center; text-align: center; }
-    .hero-icon { width: 100%; filter: drop-shadow(0 34px 42px color-mix(in srgb, var(--accent) 26%, transparent)); animation: weather-icon-float 7s ease-in-out infinite; }
-    .celestial-caption { margin-top: -24px; color: var(--faint); font: 700 .68rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
-    .actions, .tech-list { display: flex; flex-wrap: wrap; gap: 9px; }
-    .actions { margin-top: 28px; }
-    .button, .tech-list span {
-      padding: 9px 13px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--muted);
-      background: var(--surface);
-      font-size: .78rem;
-    }
-    .button { padding: 12px 18px; color: var(--paper); background: var(--ink); font-weight: 700; text-decoration: none; }
-    .split { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(42px, 8vw, 96px); align-items: center; }
-    .copy p { max-width: 58ch; }
-    .placeholder {
-      min-height: 420px;
-      padding: clamp(28px, 5vw, 54px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 8px;
-      border: 1px dashed color-mix(in srgb, var(--accent) 58%, var(--border));
-      border-radius: 18px;
-      background: color-mix(in srgb, var(--surface) 82%, transparent);
-    }
-    .placeholder span { color: var(--accent); font: 700 .68rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
-    .placeholder strong { font-family: Georgia, serif; font-size: clamp(1.5rem, 3vw, 2.6rem); line-height: 1.12; }
-    .placeholder small { max-width: 48ch; color: var(--faint); }
-    .placeholder-wide { min-height: 300px; }
-    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 42px; }
-    .feature-card { min-height: 230px; padding: 26px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
-    .feature-card span { color: var(--accent); font: 700 .7rem ui-monospace, monospace; }
-    .feature-card h3 { margin-top: 46px; }
-    .feature-card p { margin-bottom: 0; font-size: .9rem; }
-    .tech-list { margin-top: 30px; }
-    @keyframes weather-icon-float {
-      0%, 100% { transform: translateY(0) rotate(-1deg); }
-      50% { transform: translateY(-14px) rotate(1deg); }
-    }
-    footer { width: min(calc(100% - 40px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), var(--max)); margin: 0 auto; padding: 34px 0 50px; display: flex; justify-content: space-between; color: var(--faint); font-size: .78rem; }
-    @media (min-width: 801px) {
-      main > section { min-height: calc(100svh - 62px); }
-      section { padding: clamp(58px, 8svh, 96px) 0; }
-      main > section#top { padding: 0; }
-      .hero { height: calc(100svh - 62px); min-height: 620px; }
-      .hero h1 { font-size: clamp(3.4rem, min(8vw, 11svh), 7rem); }
-      .hero-celestial { width: min(420px, 48svh); }
-      .placeholder { min-height: min(420px, 52svh); }
-      .placeholder-wide { min-height: min(300px, 36svh); }
-      .feature-grid { margin-top: clamp(24px, 5svh, 42px); }
-      .feature-card { min-height: min(230px, 28svh); }
-    }
-    @media (max-width: 800px) {
-      .hero, .split { grid-template-columns: 1fr; }
-      .hero { padding-top: 72px; }
-      .hero-celestial { width: min(72vw, 340px); }
-      .feature-grid { grid-template-columns: 1fr; }
-      .nav-links a:not(.portfolio-link) { display: none; }
-    }
-    @media (max-width: 520px) {
-      html { scroll-padding-top: 72px; }
-      body { overflow-x: hidden; }
-      .nav { min-height: 60px; padding: 8px 14px; gap: 12px; }
-      .brand { gap: 8px; font-size: .92rem; }
-      .brand img { width: 36px; }
-      .portfolio-link { min-height: 44px; display: inline-flex; align-items: center; }
-      .shell, footer { width: min(calc(100% - 28px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)), var(--max)); }
-      section { padding: 68px 0; }
-      h1 { font-size: clamp(2.35rem, 10.8vw, 3rem); line-height: 1.02; }
-      h2 { font-size: clamp(1.9rem, 9.8vw, 2.45rem); }
-      .hero { min-height: auto; padding: calc(96px + var(--safe-top)) 0 52px; gap: 28px; }
-      .hero-copy > p:not(.eyebrow) { font-size: 1rem; }
-      .hero-celestial { width: min(54vw, 210px); }
-      .actions { align-items: stretch; flex-direction: column; }
-      .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
-      .split { gap: 42px; }
-      .placeholder, .placeholder-wide { min-height: 230px; padding: 26px 22px; }
-      .feature-grid { margin-top: 30px; }
-      .feature-card { min-height: auto; padding: 22px; }
-      .feature-card h3 { margin-top: 34px; }
-      .tech-list span { min-height: 40px; display: inline-flex; align-items: center; }
-      footer { flex-direction: column; gap: 10px; padding-bottom: calc(50px + var(--safe-bottom)); }
-    }
-    @media (max-width: 360px) {
-      .brand span { display: none; }
-      h1 { font-size: clamp(2.12rem, 10.5vw, 2.55rem); }
-      h2 { font-size: clamp(1.9rem, 10.5vw, 2.4rem); }
-      .hero { gap: 24px; padding-top: calc(92px + var(--safe-top)); }
-      .hero-celestial { width: min(52vw, 188px); }
-      .placeholder, .placeholder-wide { min-height: 210px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-    }
-  </style>
-  <link rel="stylesheet" href="../app-shell.css?v=20260922-apple-local-nav">
-  <link rel="stylesheet" href="../product-story.css?v=20260922-apple-product-story">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Wetterblatt is a privacy-friendly iOS weather journal with honest freshness states, offline forecasts and widgets.">
+    <meta property="og:title" content="Wetterblatt · Weather that stays honest about time.">
+    <meta property="og:image" content="https://dyonisosfergadiotis.de/AppIcons/Wetterblatt-current.png">
+    <title>Wetterblatt · Weather Journal</title>
+    <link rel="stylesheet" href="../../css/ui.css?v=20261220">
+    <link rel="icon" type="image/png" href="../../AppIcons/Wetterblatt-current.png">
+    <link rel="apple-touch-icon" href="../../AppIcons/Wetterblatt-current.png">
+    <script src="../../js/ui.js?v=20261220" defer></script>
+    <script src="wetterblatt.js?v=20261220" defer></script>
 </head>
-<body class="product-page wb-product">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="app-header">
-    <a class="app-brand" href="#top"><img src="../../AppIcons/Wetterblatt-current.png" alt=""><span>Wetterblatt</span></a>
-    <button class="app-nav-toggle" type="button" aria-expanded="false" aria-controls="app-navigation">Menu</button>
-    <nav class="app-nav" id="app-navigation" aria-label="Page sections">
-      <a href="#forecast">Forecast</a>
-      <a href="#context">Context</a>
-      <a href="#widgets">Widgets</a>
-    </nav>
-    <a class="app-portfolio-link" href="../../index.html">Portfolio</a>
-  </header>
 
-  <main id="main">
-    <section id="top">
-      <div class="shell hero">
-        <div class="hero-copy">
-          <p class="eyebrow">iOS app and widgets · Coming soon</p>
-          <h1>Weather that stays honest about time.</h1>
-          <p>A calm forecast for right now, the hours ahead and the days that need a little more planning.</p>
-          <div class="actions"><a class="button" href="#forecast">Explore Wetterblatt</a></div>
+<body style="--tint: var(--blue)">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav-bar">
+        <div class="nav-inner">
+            <a class="nav-leading nav-back" href="../../index.html#projects">
+                <svg class="icon"><use href="../../assets/symbols.svg#chevron-left"/></svg>Portfolio
+            </a>
+            <span class="nav-title" aria-hidden="true"><img src="../../AppIcons/Wetterblatt-current.png" alt="">Wetterblatt</span>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+                <svg class="icon"><use href="../../assets/symbols.svg#menu"/></svg>
+            </button>
+            <nav class="nav-links" id="nav-links" aria-label="Sections">
+                <a href="#forecast">Forecast</a>
+                <a href="#context">Context</a>
+                <a href="#widgets">Widgets</a>
+            </nav>
         </div>
-        <figure class="hero-celestial">
-          <img class="hero-icon" data-celestial-icon src="celestial/sun.png" alt="Sun">
-          <figcaption class="celestial-caption" data-celestial-caption>Local time · Daylight</figcaption>
-        </figure>
-      </div>
-    </section>
+    </header>
 
-    <section id="forecast">
-      <div class="shell split">
-        <div class="copy">
-          <p class="eyebrow">Now and next</p>
-          <h2>Understand the moment before reading every metric.</h2>
-          <p>The latest local snapshot appears immediately, then refreshes in the background. Current conditions, hourly changes and a ten-day comparison remain connected to the location’s real local time.</p>
+    <main id="main">
+        <section class="product-hero page">
+            <div class="split">
+                <div>
+                    <img class="app-icon xl reveal" src="../../AppIcons/Wetterblatt-current.png" alt="Wetterblatt app icon" width="112" height="112">
+                    <h1 class="large-title reveal">Weather that stays<br><span>honest about time.</span></h1>
+                    <p class="body-lg reveal">A calm forecast for right now, the hours ahead and the days that need a little
+                        more planning.</p>
+                    <div class="button-row reveal">
+                        <a class="btn btn-prominent" href="#forecast">Explore Wetterblatt</a>
+                        <span class="badge badge-dot">Coming soon</span>
+                    </div>
+                    <ul class="chips reveal" aria-label="Highlights">
+                        <li>iPhone</li><li>Widgets</li><li>Offline forecasts</li><li>No account</li>
+                    </ul>
+                </div>
+                <figure class="sky reveal" data-sky>
+                    <img src="celestial/sun.png" alt="Sun" data-celestial-icon>
+                    <figcaption data-celestial-caption>Your local time · Daylight</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section page" id="forecast">
+            <div class="split">
+                <div class="reveal">
+                    <p class="eyebrow">Now and next</p>
+                    <h2 class="title">Understand the moment before reading every metric.</h2>
+                    <p class="body-lg" style="margin-top: 16px">The latest local snapshot appears immediately, then
+                        refreshes in the background. Hourly changes and a ten-day comparison stay tied to the location’s
+                        real local time.</p>
+                </div>
+                <div class="card card-tinted reveal">
+                    <span class="symbol lg" style="background: rgba(255,255,255,.2)"><svg class="icon"><use href="../../assets/symbols.svg#refresh"/></svg></span>
+                    <p class="eyebrow">Cache first · refresh second</p>
+                    <h3 class="title-3">The last useful forecast appears instantly.</h3>
+                    <p style="margin-top: 8px">Fresh data replaces it quietly. Until then, Wetterblatt shows exactly when the
+                        visible snapshot was updated.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section page" id="context">
+            <div class="section-header reveal">
+                <div>
+                    <p class="eyebrow">Useful context</p>
+                    <h2 class="title">Rain, wind, UV, air and pollen – in the context of the day.</h2>
+                </div>
+            </div>
+            <div class="grid-4">
+                <article class="card feature-card reveal"><span class="symbol lg"><svg class="icon"><use href="../../assets/symbols.svg#rain"/></svg></span><h3>Rain nowcast</h3><p>When it starts, how intense it gets and whether it’s a shower or a longer spell.</p></article>
+                <article class="card feature-card reveal"><span class="symbol lg" style="background: var(--orange)"><svg class="icon"><use href="../../assets/symbols.svg#sun"/></svg></span><h3>Wind &amp; UV</h3><p>Values with a consequence – explained for the day ahead.</p></article>
+                <article class="card feature-card reveal"><span class="symbol lg" style="background: var(--teal)"><svg class="icon"><use href="../../assets/symbols.svg#wind"/></svg></span><h3>Air quality</h3><p>The important signal in plain language, not a wall of measurements.</p></article>
+                <article class="card feature-card reveal"><span class="symbol lg" style="background: var(--green)"><svg class="icon"><use href="../../assets/symbols.svg#leaf"/></svg></span><h3>Pollen</h3><p>Types follow place and season instead of a generic score.</p></article>
+            </div>
+        </section>
+
+        <section class="section page" id="widgets">
+            <div class="split reverse">
+                <div class="reveal">
+                    <p class="eyebrow">Widgets</p>
+                    <h2 class="title">The forecast becomes part of the Home Screen.</h2>
+                    <p class="body-lg" style="margin-top: 16px">Every format reads from the same local snapshot as the app –
+                        including clear offline and freshness states.</p>
+                </div>
+                <div class="reveal">
+                    <p class="list-header">Home &amp; Lock Screen</p>
+                    <ul class="list">
+                        <li><div class="row"><span class="symbol orange"><svg class="icon"><use href="../../assets/symbols.svg#sun"/></svg></span><div class="row-content"><strong>Current</strong></div><span class="row-detail">21° · Sunny</span></div></li>
+                        <li><div class="row"><span class="symbol"><svg class="icon"><use href="../../assets/symbols.svg#clock"/></svg></span><div class="row-content"><strong>Hourly</strong></div><span class="row-detail">Next 6 hours</span></div></li>
+                        <li><div class="row"><span class="symbol teal"><svg class="icon"><use href="../../assets/symbols.svg#rain"/></svg></span><div class="row-content"><strong>Rain</strong></div><span class="row-detail">From 15:00</span></div></li>
+                        <li><div class="row"><span class="symbol indigo"><svg class="icon"><use href="../../assets/symbols.svg#calendar"/></svg></span><div class="row-content"><strong>Week</strong></div><span class="row-detail">10 days</span></div></li>
+                    </ul>
+                    <p class="list-footer">Each widget carries its freshness state with it.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section page">
+            <div class="split">
+                <div class="reveal">
+                    <p class="eyebrow">Technology &amp; privacy</p>
+                    <h2 class="title">Native, local first, no custom backend.</h2>
+                    <p class="body-lg" style="margin-top: 16px">Forecast, air-quality and pollen data come from Open-Meteo.
+                        Locations, preferences and cached forecasts stay in local documents – no Wetterblatt account required.</p>
+                </div>
+                <ul class="chips reveal">
+                    <li>Swift 6</li><li>SwiftUI</li><li>Concurrency</li><li>Core Location</li><li>MapKit</li><li>WidgetKit</li><li>Open-Meteo</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="closing page">
+            <img class="app-icon reveal" src="../../AppIcons/Wetterblatt-current.png" alt="">
+            <h2 class="title reveal">A forecast that remembers<br>what time means.</h2>
+            <div class="button-row reveal">
+                <span class="badge badge-dot">Coming soon to the App Store</span>
+                <a class="btn btn-bordered" href="../../index.html#projects">More projects</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <a href="../../index.html">Dyonisos Fergadiotis</a>
+            <span>Wetterblatt · © <span data-year>2026</span></span>
         </div>
-        <div class="product-poster weather-poster">
-          <span class="weather-mark">Cache first · refresh second</span>
-          <strong>The last useful forecast appears immediately.</strong>
-          <p>Fresh data replaces it quietly in the background. Until then, Wetterblatt shows exactly when the visible snapshot was updated.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="context">
-      <div class="shell">
-        <p class="eyebrow">Useful context</p>
-        <h2>Rain, wind, UV, air and pollen in the context of the day.</h2>
-        <div class="feature-grid">
-          <article class="feature-card"><span>01</span><h3>Rain nowcast</h3><p>See when rain starts, how intense it becomes and whether it is a short shower or a longer period.</p></article>
-          <article class="feature-card"><span>02</span><h3>Day guidance</h3><p>Wind, UV, air quality and pollen are paired with concise context instead of standing alone as raw numbers.</p></article>
-          <article class="feature-card"><span>03</span><h3>Honest freshness</h3><p>Cached forecasts remain available offline and are clearly marked with their actual update time.</p></article>
-        </div>
-        <div class="story-rail weather-story">
-          <article class="story-card"><span>Rain</span><h3>When, how much, how long.</h3><p>A short-term nowcast puts probability and amount into a usable timeline.</p></article>
-          <article class="story-card"><span>Wind &amp; UV</span><h3>Conditions with a consequence.</h3><p>Relevant context explains what the values mean for the day ahead.</p></article>
-          <article class="story-card"><span>Air</span><h3>Air quality in plain language.</h3><p>The important signal stays visible without turning the page into a wall of measurements.</p></article>
-          <article class="story-card"><span>Pollen</span><h3>Seasonal, regional, specific.</h3><p>Available pollen types follow place and season instead of showing a generic score.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="widgets">
-      <div class="shell split">
-        <div class="product-poster weather-poster">
-          <span class="weather-mark">Home &amp; Lock Screen</span>
-          <strong>Current. Hourly. Rain. Week.</strong>
-          <p>Each format reads from the same shared local snapshot and carries its freshness state with it.</p>
-        </div>
-        <div class="copy">
-          <p class="eyebrow">Widgets</p>
-          <h2>The forecast becomes part of the home screen.</h2>
-          <p>Current conditions, hourly changes, rain and the week ahead use the same local cache as the app, including clear offline and freshness states.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="technology">
-      <div class="shell">
-        <p class="eyebrow">Technology and privacy</p>
-        <h2>Native, local first and without a custom backend.</h2>
-        <p style="max-width: 720px;">Wetterblatt uses Open-Meteo for forecast, air-quality and pollen data. Locations, preferences and cached forecasts stay in local JSON documents; no Wetterblatt account is required.</p>
-        <div class="tech-list" aria-label="Technologies">
-          <span>Swift 6</span><span>SwiftUI</span><span>Concurrency</span><span>Core Location</span><span>MapKit</span><span>WidgetKit</span><span>Open-Meteo</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing-weather">
-      <div class="shell">
-        <img src="../../AppIcons/Wetterblatt-current.png" alt="Wetterblatt app icon">
-        <p class="eyebrow">Wetterblatt for iPhone</p>
-        <h2>A forecast that remembers what time means.</h2>
-        <div class="actions" style="justify-content:center;"><span class="button">Coming soon</span></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="app-footer">
-    <a href="../../index.html">Dyonisos Fergadiotis</a>
-    <span class="app-footer-product">Wetterblatt · iOS &amp; Widgets</span>
-    <span class="app-footer-copy">&copy; <span data-current-year></span></span>
-  </footer>
-
-  <script>
-    const themeColor = document.querySelector('meta[name="theme-color"]');
-    const celestialIcon = document.querySelector('[data-celestial-icon]');
-    const celestialCaption = document.querySelector('[data-celestial-caption]');
-    const moonPhases = [
-      ['moon-new.png', 'New moon'],
-      ['moon-waxing-crescent.png', 'Waxing crescent'],
-      ['moon-first-quarter.png', 'First quarter'],
-      ['moon-waxing-gibbous.png', 'Waxing gibbous'],
-      ['moon-full.png', 'Full moon'],
-      ['moon-waning-gibbous.png', 'Waning gibbous'],
-      ['moon-last-quarter.png', 'Last quarter'],
-      ['moon-waning-crescent.png', 'Waning crescent']
-    ];
-
-    function moonPhaseIndex(date) {
-      const synodicMonth = 29.530588853;
-      const knownNewMoon = Date.UTC(2000, 0, 6, 18, 14);
-      const daysSinceNewMoon = (date.getTime() - knownNewMoon) / 86400000;
-      const cyclePosition = ((daysSinceNewMoon % synodicMonth) + synodicMonth) % synodicMonth;
-      return Math.floor((cyclePosition / synodicMonth) * 8 + 0.5) % 8;
-    }
-
-    function updateTimeTheme() {
-      const now = new Date();
-      const isNight = now.getHours() < 7 || now.getHours() >= 19;
-
-      document.documentElement.classList.toggle('night', isNight);
-      themeColor.content = isNight ? '#12121f' : '#f7f0e4';
-
-      if (isNight) {
-        const [filename, label] = moonPhases[moonPhaseIndex(now)];
-        celestialIcon.src = `celestial/${filename}`;
-        celestialIcon.alt = label;
-        celestialCaption.textContent = `Local time · ${label}`;
-      } else {
-        celestialIcon.src = 'celestial/sun.png';
-        celestialIcon.alt = 'Sun';
-        celestialCaption.textContent = 'Local time · Daylight';
-      }
-    }
-
-    updateTimeTheme();
-    window.setInterval(updateTimeTheme, 60000);
-  </script>
-  <script src="../app-shell.js?v=20260615-scroll-reveal"></script>
-  <script src="../../js/motion.js?v=20260629-calm-motion"></script>
+    </footer>
 </body>
+
 </html>
