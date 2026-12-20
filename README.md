@@ -26,7 +26,7 @@ Scroll choreography is declared in HTML and driven by `js/site.js`:
 ├── index.html        Portfolio landing page
 ├── css/site.css      Styles for every page, incl. print CV
 ├── js/site.js        Scroll choreography and navigation
-├── assets/           Portrait
+├── assets/           Portrait photo (full size + 960 px)
 ├── AppIcons/         App icons (256 px web exports)
 ├── icon/             Favicons and web manifest
 ├── projects/         One product page per app, with screenshots

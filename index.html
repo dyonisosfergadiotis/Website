@@ -5,25 +5,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Dyonisos Fergadiotis – computer science student at TU Dortmund, IT support, and developer of native apps for iPhone, Mac and Apple Watch.">
-    <meta name="theme-color" content="#f2f0eb">
+    <meta name="theme-color" content="#101012">
     <meta property="og:title" content="Dyonisos Fergadiotis – CV &amp; Work">
     <meta property="og:description" content="Computer science · IT support · Native Apple apps.">
     <meta property="og:url" content="https://dyonisosfergadiotis.de">
-    <meta property="og:image" content="https://dyonisosfergadiotis.de/assets/dyonisos-fergadiotis-portrait.jpg">
+    <meta property="og:image" content="https://dyonisosfergadiotis.de/assets/dyonisos-fergadiotis-960.jpg">
     <title>Dyonisos Fergadiotis – CV &amp; Work</title>
 
-    <link rel="stylesheet" href="css/site.css?v=20261220-cv">
+    <link rel="stylesheet" href="css/site.css?v=20261220-photo">
     <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png">
     <link rel="manifest" href="icon/site.webmanifest">
-    <script src="js/site.js?v=20261220-cv" defer></script>
+    <script src="js/site.js?v=20261220-photo" defer></script>
 </head>
 
 <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav" data-on="light">
+    <header class="nav" data-on="dark">
         <a class="nav-home" href="#top">Dyonisos Fergadiotis</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
         <nav class="nav-links" id="nav-links" aria-label="Sections">
@@ -34,18 +34,17 @@
     </header>
 
     <main id="main">
-        <!-- 1 · Hero: the name splits apart, the portrait moves aside, the intro flows in -->
-        <section class="hero" id="top" data-scene data-theme="light" style="--len: 230">
+        <!-- 1 · Hero: full-bleed portrait folds into a framed photo, the intro flows in -->
+        <section class="hero" id="top" data-scene data-theme="dark" style="--len: 230">
             <div class="stage">
-                <p class="hero-name first" aria-hidden="true">Dyonisos</p>
-                <p class="hero-name last" aria-hidden="true">Fergadiotis</p>
-                <h1 class="sr-only">Dyonisos Fergadiotis</h1>
-
                 <figure class="hero-photo">
-                    <img src="assets/dyonisos-fergadiotis-portrait.jpg" alt="Portrait of Dyonisos Fergadiotis" width="460" height="460">
+                    <img src="assets/dyonisos-fergadiotis.jpg" alt="Portrait of Dyonisos Fergadiotis" width="1920" height="1280" fetchpriority="high">
                 </figure>
+                <div class="hero-shade" aria-hidden="true"></div>
 
-                <div class="hero-intro" data-step="0.42 1">
+                <h1 class="hero-name"><span>Dyonisos</span><span>Fergadiotis</span></h1>
+
+                <div class="hero-intro" data-step="0.45 1">
                     <p class="lead">I study computer science, work in IT support and build native apps for iPhone, Mac and Apple Watch.</p>
                     <p class="muted">Based in Dortmund. Close to the people who use software every day – and to what gets in their way.</p>
                 </div>
@@ -75,7 +74,7 @@
                         <p>Computer science student · IT support · Native Apple apps</p>
                         <p>dyonisosfergadiotis.de · linkedin.com/in/dyonisosfergadiotis · github.com/dyonisosfergadiotis</p>
                     </div>
-                    <img src="assets/dyonisos-fergadiotis-portrait.jpg" alt="">
+                    <img src="assets/dyonisos-fergadiotis-960.jpg" alt="">
                 </div>
 
                 <div class="cv-head">
@@ -182,7 +181,7 @@
                 </div>
 
                 <div class="track">
-                    <a class="project" data-focus href="projects/NF/NewsFeeder.html">
+                    <a class="project" data-focus href="projects/NF/NewsFeeder.html" style="--app: #2fb3d3; --app-2: #12507a">
                         <div class="project-visual">
                             <div class="phone"><img src="projects/NF/AppViews/Feed-iPhone17ProMax.png" alt="" loading="lazy"></div>
                         </div>
@@ -195,7 +194,7 @@
                         </div>
                     </a>
 
-                    <a class="project" data-focus href="projects/PS/PayScope.html">
+                    <a class="project" data-focus href="projects/PS/PayScope.html" style="--app: #6a68f0; --app-2: #24206e">
                         <div class="project-visual">
                             <div class="phone"><img src="projects/PS/AppViews/Calendar-2026.png" alt="" loading="lazy"></div>
                         </div>
@@ -208,7 +207,7 @@
                         </div>
                     </a>
 
-                    <a class="project" data-focus href="projects/TS/TrackSaver.html">
+                    <a class="project" data-focus href="projects/TS/TrackSaver.html" style="--app: #22c95b; --app-2: #0a4d2a">
                         <div class="project-visual">
                             <div class="phone"><img src="projects/TS/AppViews/Connect-2026.png" alt="" loading="lazy"></div>
                         </div>
@@ -221,9 +220,9 @@
                         </div>
                     </a>
 
-                    <a class="project" data-focus href="projects/WB/Wetterblatt.html">
+                    <a class="project" data-focus href="projects/WB/Wetterblatt.html" style="--app: #4ea8f5; --app-2: #e9a34a">
                         <div class="project-visual">
-                            <div class="sky" style="--w: min(22vw, 290px, 29vh)"><img src="projects/WB/celestial/sun.png" alt=""><span>21°</span></div>
+                            <div class="sky"><img src="projects/WB/celestial/sun.png" alt=""><span>21°</span></div>
                         </div>
                         <div class="project-copy">
                             <img class="app-icon" src="AppIcons/Wetterblatt-current.png" alt="">

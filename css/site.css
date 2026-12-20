@@ -5,17 +5,19 @@
    ========================================================================== */
 
 :root {
-    --paper: #f2f0eb;
-    --paper-2: #e8e5de;
-    --ink: #111111;
-    --ink-2: #5f5c57;
-    --night: #0a0a0b;
-    --night-2: #161618;
-    --snow: #f2f0eb;
-    --snow-2: #8e8b85;
-    --line: rgba(17, 17, 17, 0.14);
-    --line-dark: rgba(242, 240, 235, 0.14);
-    --accent: #ff5a1f;
+    /* Personal parts: cool, neutral greys that match the studio portrait.
+       Colour comes only from the apps. */
+    --paper: #f5f5f7;
+    --paper-2: #e8e8ed;
+    --ink: #1d1d1f;
+    --ink-2: #6e6e73;
+    --night: #101012;
+    --night-2: #1c1c1e;
+    --snow: #f5f5f7;
+    --snow-2: #8e8e93;
+    --line: rgba(29, 29, 31, 0.12);
+    --line-dark: rgba(245, 245, 247, 0.14);
+    --accent: #0a84ff;
 
     --gutter: clamp(20px, 4vw, 56px);
     --max: 1280px;
@@ -395,56 +397,68 @@ ol {
    HOME
    ========================================================================== */
 
-/* Hero: name splits apart, portrait moves aside, introduction flows in */
+/* Hero: full-bleed studio portrait that folds into a framed photo while the intro flows in */
 .hero .stage {
-    display: grid;
-    place-items: center;
-}
-
-.hero-name {
-    position: absolute;
-    left: 0;
-    right: 0;
-    z-index: 1;
-    padding: 0 var(--gutter);
-    font-size: clamp(3.4rem, 14.2vw, 15rem);
-    font-weight: 600;
-    line-height: 0.82;
-    letter-spacing: -0.06em;
-    white-space: nowrap;
-    opacity: calc(1 - var(--p) * 2.2);
-}
-
-.hero-name.first {
-    top: 15vh;
-    transform: translateX(calc(var(--p) * -45vw));
-}
-
-.hero-name.last {
-    bottom: 13vh;
-    text-align: right;
-    transform: translateX(calc(var(--p) * 45vw));
+    background: var(--night);
 }
 
 .hero-photo {
-    position: relative;
-    z-index: 2;
-    width: min(30vw, 400px);
-    aspect-ratio: 4 / 5;
+    position: absolute;
+    inset: 0;
+    margin: 0;
     overflow: hidden;
-    border-radius: 4px;
-    transform:
-        translateX(calc(var(--p) * -22vw))
-        scale(calc(1 - var(--p) * 0.12));
-    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.45);
+    clip-path: inset(
+        calc(var(--p) * 13vh)
+        calc(var(--p) * 50vw)
+        calc(var(--p) * 13vh)
+        calc(var(--p) * 5vw)
+        round calc(var(--p) * 28px)
+    );
 }
 
 .hero-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(calc(1 - var(--p) * 2)) contrast(1.04);
-    transform: scale(calc(1.12 - var(--p) * 0.12));
+    object-position: 56% 28%;
+    transform: translateX(calc(var(--p) * -25vw)) scale(calc(1.08 - var(--p) * 0.08));
+    transform-origin: 56% 40%;
+}
+
+.hero-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent 46%),
+        linear-gradient(to right, rgba(0, 0, 0, 0.28), transparent 40%);
+    opacity: calc(1 - var(--p) * 2.5);
+    pointer-events: none;
+}
+
+.hero-name {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 11vh;
+    z-index: 2;
+    color: #fff;
+    font-size: clamp(3.2rem, 9.6vw, 10.5rem);
+    font-weight: 600;
+    line-height: 0.86;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+    opacity: calc(1 - var(--p) * 2.6);
+}
+
+.hero-name span {
+    display: block;
+}
+
+.hero-name span:first-child {
+    transform: translateX(calc(var(--p) * -18vw));
+}
+
+.hero-name span:last-child {
+    transform: translateX(calc(var(--p) * 12vw));
 }
 
 .hero-meta {
@@ -452,19 +466,25 @@ ol {
     right: var(--gutter);
     bottom: 4vh;
     left: var(--gutter);
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     gap: 24px;
+    color: rgba(255, 255, 255, 0.72);
     opacity: calc(1 - var(--p) * 4);
+}
+
+.hero .hero-meta.label {
+    color: rgba(255, 255, 255, 0.72);
 }
 
 .hero-intro {
     position: absolute;
     top: 50%;
     right: var(--gutter);
-    width: min(40vw, 520px);
-    translate: 0 -50%;
     z-index: 3;
+    width: min(38vw, 520px);
+    translate: 0 -50%;
 }
 
 .hero-intro .lead + p {
@@ -482,7 +502,7 @@ ol {
     width: 1px;
     height: 28px;
     overflow: hidden;
-    background: var(--line);
+    background: rgba(255, 255, 255, 0.25);
 }
 
 .scroll-cue i::after {
@@ -490,7 +510,7 @@ ol {
     display: block;
     width: 1px;
     height: 12px;
-    background: var(--ink);
+    background: #fff;
     animation: cue 2s var(--out) infinite;
 }
 
@@ -624,12 +644,12 @@ ol {
 
 .track {
     --n: 4;
-    --panel: min(76vw, 1040px);
-    --gap: 8vw;
+    --panel: min(84vw, 1120px);
+    --gap: 6vw;
     display: flex;
     gap: var(--gap);
     width: max-content;
-    padding: 6vh var(--gutter) 0;
+    padding: 6vh calc((100vw - var(--panel)) / 2) 0;
     transform: translateX(calc(var(--p) * -1 * ((var(--panel) + var(--gap)) * (var(--n) - 1))));
 }
 
@@ -648,13 +668,29 @@ ol {
     position: relative;
     display: grid;
     place-items: center;
-    width: min(26vw, 340px);
-    height: 64vh;
+    width: min(36vw, 480px);
+    height: 66vh;
+    overflow: hidden;
+    border-radius: 32px;
+    background:
+        radial-gradient(120% 80% at 30% 0%, color-mix(in srgb, var(--app) 85%, #fff) 0%, transparent 60%),
+        linear-gradient(160deg, var(--app) 0%, var(--app-2) 100%);
 }
 
-.project-visual .phone {
-    --w: min(22vw, 290px, 29vh);
-    max-height: 64vh;
+.project-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    pointer-events: none;
+}
+
+.project-visual .phone,
+.project-visual .sky {
+    --w: min(22vw, 270px, 26vh);
+    translate: 0 12%;
+    box-shadow: inset 0 0 0 1.5px #2c2c2e, 0 40px 80px -20px rgba(0, 0, 0, 0.45);
     transition: transform 0.8s var(--out);
 }
 
@@ -696,7 +732,11 @@ ol {
     font-size: 0.75rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: var(--snow-2);
+    color: color-mix(in srgb, var(--app) 70%, #fff);
+}
+
+.project:hover .project-copy .link {
+    color: color-mix(in srgb, var(--app) 60%, #fff);
 }
 
 /* Contact */
@@ -1315,18 +1355,30 @@ ol {
         opacity: 1;
     }
 
-    /* Hero: portrait centred, intro below */
+    /* Hero: the photo folds into a card at the top, intro below */
     .hero-photo {
-        width: 58vw;
-        transform: translateY(calc(var(--p) * -16vh)) scale(calc(1 - var(--p) * 0.3));
+        clip-path: inset(
+            calc(var(--p) * 11vh)
+            calc(var(--p) * 6vw)
+            calc(var(--p) * 44vh)
+            calc(var(--p) * 6vw)
+            round calc(var(--p) * 22px)
+        );
     }
 
-    .hero-name.first { top: 14vh; }
-    .hero-name.last { bottom: 18vh; }
+    .hero-photo img {
+        object-position: 56% 20%;
+        transform: translateY(calc(var(--p) * -6vh)) scale(calc(1.08 - var(--p) * 0.08));
+    }
+
+    .hero-name {
+        bottom: 13vh;
+        font-size: 15vw;
+    }
 
     .hero-intro {
         top: auto;
-        bottom: 8vh;
+        bottom: 7vh;
         left: var(--gutter);
         width: auto;
         translate: none;
@@ -1365,7 +1417,7 @@ ol {
     .track {
         flex-direction: column;
         width: auto;
-        padding-top: 0;
+        padding: 0 var(--gutter);
         transform: none;
         gap: 96px;
     }
@@ -1377,12 +1429,12 @@ ol {
 
     .project-visual {
         width: auto;
-        height: auto;
+        height: 62vh;
     }
 
     .project-visual .phone,
     .project-visual .sky {
-        --w: min(64vw, 280px);
+        --w: min(56vw, 250px, 28vh);
     }
 
     /* Product feature scene: device on top, copy below */
@@ -1488,6 +1540,7 @@ ol {
         width: 64pt;
         height: 64pt;
         object-fit: cover;
+        object-position: 56% 22%;
         border-radius: 4pt;
     }
 

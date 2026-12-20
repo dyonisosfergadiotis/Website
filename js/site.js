@@ -101,9 +101,8 @@
         focusItems.forEach((el) => {
             const rect = el.getBoundingClientRect();
             const dx = (rect.left + rect.width / 2 - window.innerWidth / 2) / window.innerWidth;
-            const distance = clamp(Math.abs(dx) * 1.6);
-            el.style.opacity = (1 - distance * 0.85).toFixed(3);
-            el.style.filter = distance > 0.02 ? `blur(${(distance * 6).toFixed(1)}px)` : '';
+            const distance = clamp((Math.abs(dx) - 0.12) * 2.2);
+            el.style.opacity = (1 - distance * 0.7).toFixed(3);
         });
 
         flows.forEach((el) => {
