@@ -151,6 +151,25 @@
         setTimeout(next, 700);
     });
 
+    // Language: English is written in the HTML, German sits in data-de.
+    const translatable = [...document.querySelectorAll('[data-de]')];
+    translatable.forEach((el) => { el._en = el.innerHTML; });
+    const setLang = (lang) => {
+        translatable.forEach((el) => { el.innerHTML = lang === 'de' ? el.dataset.de : el._en; });
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-lang]').forEach((button) => {
+            button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) { /* private mode */ }
+    };
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) { /* private mode */ }
+    const initial = saved || ((navigator.language || '').toLowerCase().startsWith('de') ? 'de' : 'en');
+    if (translatable.length && initial === 'de') setLang('de');
+    document.querySelectorAll('[data-lang]').forEach((button) => {
+        button.addEventListener('click', () => setLang(button.dataset.lang));
+    });
+
     // "Save as PDF" prints the CV layout.
     document.querySelectorAll('[data-print]').forEach((button) => button.addEventListener('click', () => window.print()));
 

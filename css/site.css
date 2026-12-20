@@ -246,6 +246,46 @@ ol {
     transform-origin: left;
 }
 
+.nav-end {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 3vw, 36px);
+}
+
+/* Language switch: two quiet letters, the active one lit */
+.lang {
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px currentColor;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.lang button {
+    padding: 4px 9px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity 0.25s ease, background-color 0.3s ease;
+}
+
+.lang button:hover {
+    opacity: 0.9;
+}
+
+.lang button[aria-pressed="true"] {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
 .nav-toggle {
     display: none;
     padding: 8px 0;
@@ -938,6 +978,79 @@ ol {
     color: var(--snow-2);
 }
 
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.footer a:hover {
+    color: var(--ink);
+}
+
+[data-theme="dark"] .footer a:hover {
+    color: var(--snow);
+}
+
+/* Legal pages: plain, readable text */
+.legal {
+    padding-top: clamp(120px, 18vh, 180px);
+    padding-bottom: 64px;
+}
+
+.legal .wrap {
+    max-width: 760px;
+}
+
+.legal h1 {
+    margin: 12px 0 40px;
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+}
+
+.legal-lead {
+    margin-bottom: 40px;
+    font-size: 1.25rem;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+}
+
+.legal section {
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+}
+
+.legal h2 {
+    margin-bottom: 10px;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.legal section p {
+    color: var(--ink-2);
+    line-height: 1.6;
+}
+
+.legal section p + p {
+    margin-top: 10px;
+}
+
+.legal section a {
+    color: var(--ink);
+}
+
+.nav-links a[aria-current="page"] {
+    opacity: 1;
+}
+
 /* ==========================================================================
    Shared objects
    ========================================================================== */
@@ -1492,6 +1605,23 @@ ol {
     .nav[data-on="dark"] .nav-links {
         background: var(--night);
         color: var(--snow);
+    }
+
+    .nav-links.nav-static {
+        position: static;
+        flex-direction: row;
+        gap: 16px;
+        padding: 0;
+        background: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-links.nav-static a {
+        padding: 0;
+        font-size: inherit;
+        font-weight: inherit;
     }
 
     .nav.is-open .nav-links {
