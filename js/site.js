@@ -6,7 +6,6 @@
  *   [data-flow]         Anywhere: flows in from below and out to the top as it crosses the viewport.
  *   [data-speed="0.2"]  Parallax drift relative to the viewport centre.
  *   [data-show="a b"]   Inside a scene: visible between a and b with a short cross-fade (screens).
- *   [data-focus]        Fades and settles as it nears the horizontal/vertical centre (track panels).
  *   [data-theme]        Full-page block colour; the navigation bar adapts to it.
  */
 (() => {
@@ -26,7 +25,6 @@
         const [a, b] = el.dataset.show.split(' ').map(Number);
         return { el, a, b, scene: el.closest('[data-scene]') };
     });
-    const focusItems = [...document.querySelectorAll('[data-focus]')];
     const flows = [...document.querySelectorAll('[data-flow]')];
     const drifts = [...document.querySelectorAll('[data-speed]')];
     const themed = [...document.querySelectorAll('[data-theme]')];
@@ -40,27 +38,75 @@
     const progressOf = new Map();
     let vh = window.innerHeight;
 
-    function frame() {
-        vh = window.innerHeight;
+    // Write a style only when it changes: unchanged writes still cost style work.
+    const put = (el, prop, value) => {
+        const key = `_${prop}`;
+        if (el[key] === value) return;
+        el[key] = value;
+        if (prop.startsWith('--')) el.style.setProperty(prop, value);
+        else el.style[prop] = value;
+    };
 
+    // Layout is measured once (and again on resize), not on every scroll frame.
+    // Transforms do not move layout, so document offsets stay valid while
+    // scrolling; frames only read window.scrollY. Elements inside a sticky
+    // stage move with the scroll and are measured live, in one read pass.
+    const geo = new Map();
+    const inSticky = (el) => Boolean(el.closest('.stage'));
+    const measure = () => {
+        vh = window.innerHeight;
+        const y = window.scrollY;
+        const box = (el, shift = 0) => {
+            const rect = el.getBoundingClientRect();
+            return { top: rect.top + y - shift, height: rect.height };
+        };
+        scenes.forEach((el) => geo.set(el, box(el)));
+        themed.forEach((el) => geo.set(el, box(el)));
+        flows.forEach((el) => { if (!inSticky(el)) geo.set(el, box(el, el._shift || 0)); });
+        drifts.forEach((el) => geo.set(el, box(el.parentElement)));
+    };
+
+    function frame() {
+        const y = window.scrollY;
+
+        // Read phase: everything that needs layout, before any write.
+        const liveFlows = new Map();
+        flows.forEach((el) => {
+            if (inSticky(el)) {
+                const rect = el.getBoundingClientRect();
+                liveFlows.set(el, { top: rect.top + y - (el._shift || 0), height: rect.height });
+            }
+        });
+
+        // Write phase.
         scenes.forEach((scene) => {
-            const rect = scene.getBoundingClientRect();
-            const distance = rect.height - vh;
-            const p = distance > 0 ? clamp(-rect.top / distance) : clamp((vh - rect.top) / (vh + rect.height));
+            const { top, height } = geo.get(scene);
+            const rectTop = top - y;
+            const distance = height - vh;
+            const p = distance > 0 ? clamp(-rectTop / distance) : clamp((vh - rectTop) / (vh + height));
             progressOf.set(scene, p);
-            if (!reduced) scene.style.setProperty('--p', p.toFixed(4));
-            scene.classList.toggle('is-active', rect.top < vh && rect.bottom > 0);
+            if (!reduced) put(scene, '--p', p.toFixed(4));
+            const active = rectTop < vh && rectTop + height > 0;
+            if (scene._active !== active) {
+                scene._active = active;
+                scene.classList.toggle('is-active', active);
+            }
         });
 
         // Navigation colour follows the full-page block underneath it.
         if (nav) {
-            const probe = 30;
+            const probe = y + 30;
             const under = themed.find((block) => {
-                const rect = block.getBoundingClientRect();
-                return rect.top <= probe && rect.bottom > probe;
+                const { top, height } = geo.get(block);
+                return top <= probe && top + height > probe;
             });
-            nav.dataset.on = under?.dataset.theme ?? 'light';
-            nav.classList.toggle('is-scrolled', window.scrollY > 10);
+            const on = under?.dataset.theme ?? 'light';
+            if (nav.dataset.on !== on) nav.dataset.on = on;
+            const scrolled = y > 10;
+            if (nav._scrolled !== scrolled) {
+                nav._scrolled = scrolled;
+                nav.classList.toggle('is-scrolled', scrolled);
+            }
         }
 
         if (reduced) return;
@@ -75,9 +121,9 @@
             if (p > b) fadeOut = b >= 1 ? 1 : 0;
             const opacity = Math.min(fadeIn, fadeOut);
             const shift = (a <= 0 && local < 0.5) || (b >= 1 && local > 0.5) ? 0 : (0.5 - local) * 60;
-            el.style.opacity = opacity.toFixed(3);
-            el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
-            el.style.visibility = opacity < 0.01 ? 'hidden' : 'visible';
+            put(el, 'opacity', opacity.toFixed(3));
+            put(el, 'transform', `translate3d(0, ${shift.toFixed(1)}px, 0)`);
+            put(el, 'visibility', opacity < 0.01 ? 'hidden' : 'visible');
         });
 
         shows.forEach(({ el, a, b, scene }) => {
@@ -85,47 +131,45 @@
             const fade = 0.035;
             const inn = a <= 0 ? 1 : clamp((p - a) / fade + 0.5);
             const out = b >= 1 ? 1 : clamp((b - p) / fade + 0.5);
-            el.style.opacity = Math.min(inn, out).toFixed(3);
-        });
-
-        focusItems.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            const dx = (rect.left + rect.width / 2 - window.innerWidth / 2) / window.innerWidth;
-            const distance = clamp((Math.abs(dx) - 0.12) * 2.2);
-            el.style.opacity = (1 - distance * 0.7).toFixed(3);
+            put(el, 'opacity', Math.min(inn, out).toFixed(3));
         });
 
         flows.forEach((el) => {
-            const rect = el.getBoundingClientRect();
-            const top = rect.top - (el._shift || 0);
+            const { top: docTop, height } = liveFlows.get(el) || geo.get(el);
+            const top = docTop - y;
             const t = ease(clamp((vh - top) / (vh * 0.4)));
-            const out = el.hasAttribute('data-flow-out') ? ease(clamp((top + rect.height) / (vh * 0.3))) : 1;
+            const out = el.hasAttribute('data-flow-out') ? ease(clamp((top + height) / (vh * 0.3))) : 1;
             el._shift = (1 - t) * 48 - (1 - out) * 24;
-            el.style.opacity = Math.min(t, out).toFixed(3);
-            el.style.transform = `translate3d(0, ${el._shift.toFixed(1)}px, 0)`;
+            put(el, 'opacity', Math.min(t, out).toFixed(3));
+            put(el, 'transform', `translate3d(0, ${el._shift.toFixed(1)}px, 0)`);
         });
 
         drifts.forEach((el) => {
-            const rect = el.parentElement.getBoundingClientRect();
-            const centre = rect.top + rect.height / 2 - vh / 2;
-            el.style.transform = `translate3d(0, ${(centre * -Number(el.dataset.speed)).toFixed(1)}px, 0)`;
+            const { top, height } = geo.get(el);
+            const centre = top - y + height / 2 - vh / 2;
+            put(el, 'transform', `translate3d(0, ${(centre * -Number(el.dataset.speed)).toFixed(1)}px, 0)`);
         });
     }
 
     let queued = false;
+    let dirty = true;
     const request = () => {
         if (queued) return;
         queued = true;
         requestAnimationFrame(() => {
             queued = false;
+            if (dirty) { measure(); dirty = false; }
             frame();
         });
     };
+    const remeasure = () => { dirty = true; request(); };
 
-    frame();
+    request();
     window.addEventListener('scroll', request, { passive: true });
-    window.addEventListener('resize', request);
-    window.addEventListener('load', request);
+    window.addEventListener('resize', remeasure);
+    window.addEventListener('load', remeasure);
+    // Content height can change without a resize (fonts, language switch).
+    if ('ResizeObserver' in window) new ResizeObserver(remeasure).observe(document.body);
 
     // Mobile menu
     const toggle = document.querySelector('.nav-toggle');
