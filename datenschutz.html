@@ -6,11 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="robots" content="noindex">
     <title>Datenschutz – Dyonisos Fergadiotis</title>
-    <link rel="stylesheet" href="css/site.css?v=20261220-lang">
+    <script>
+        // Apply a saved appearance before first paint (auto = follow the system).
+        try { var s = localStorage.getItem('scheme'); if (s === 'light' || s === 'dark') document.documentElement.dataset.scheme = s; } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="css/site.css?v=20261220-scheme">
     <link rel="icon" type="image/svg+xml" href="icon/favicon.svg?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png?v=2">
     <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png?v=2">
-    <script src="js/site.js?v=20261220-lang" defer></script>
+    <script src="js/site.js?v=20261220-scheme" defer></script>
 </head>
 
 <body>

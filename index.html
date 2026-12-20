@@ -5,19 +5,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Dyonisos Fergadiotis – computer science student at TU Dortmund, IT support, and developer of native apps for iPhone, Mac and Apple Watch.">
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="Dyonisos Fergadiotis">
     <meta property="og:title" content="Dyonisos Fergadiotis – CV">
-    <meta property="og:description" content="Computer science · IT support · Native Apple apps.">
-    <meta property="og:url" content="https://dyonisosfergadiotis.de">
-    <meta property="og:image" content="https://dyonisosfergadiotis.de/assets/dyonisos-fergadiotis-960.jpg">
+    <meta property="og:description" content="Computer science student at TU Dortmund, 2nd level IT support, native apps for iPhone, Mac and Apple Watch.">
+    <meta property="og:url" content="https://dyonisosfergadiotis.de/">
+    <meta property="og:image" content="https://dyonisosfergadiotis.de/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dyonisos Fergadiotis – portrait with the name in large type">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://dyonisosfergadiotis.de/">
     <title data-de="Dyonisos Fergadiotis – Lebenslauf">Dyonisos Fergadiotis – CV</title>
 
-    <link rel="stylesheet" href="css/site.css?v=20261220-cs">
+    <script>
+        // Apply a saved appearance before first paint (auto = follow the system).
+        try { var s = localStorage.getItem('scheme'); if (s === 'light' || s === 'dark') document.documentElement.dataset.scheme = s; } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="css/site.css?v=20261220-scheme">
     <link rel="icon" type="image/svg+xml" href="icon/favicon.svg?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png?v=2">
     <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png?v=2">
     <link rel="manifest" href="icon/site.webmanifest">
-    <script src="js/site.js?v=20261220-cs" defer></script>
+    <script src="js/site.js?v=20261220-scheme" defer></script>
 </head>
 
 <body>
@@ -29,8 +42,13 @@
             <nav class="nav-links" id="nav-links" aria-label="Sections">
                 <a href="#cv" data-de="Lebenslauf">CV</a>
                 <a href="#contact" data-de="Kontakt">Contact</a>
+                <div class="seg scheme" role="group" aria-label="Appearance">
+                    <button type="button" data-scheme-set="light" aria-pressed="false" aria-label="Light" title="Light"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></svg></button>
+                    <button type="button" data-scheme-set="dark" aria-pressed="false" aria-label="Dark" title="Dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M13.2 10.1A5.6 5.6 0 0 1 5.9 2.8 5.6 5.6 0 1 0 13.2 10.1z"/></svg></button>
+                    <button type="button" data-scheme-set="auto" aria-pressed="true" aria-label="Automatic" title="Automatic"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2z" fill="currentColor"/></svg></button>
+                </div>
             </nav>
-            <div class="lang" role="group" aria-label="Language">
+            <div class="seg lang" role="group" aria-label="Language">
                 <button type="button" data-lang="en" aria-pressed="true">EN</button>
                 <button type="button" data-lang="de" aria-pressed="false">DE</button>
             </div>

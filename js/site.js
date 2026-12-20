@@ -217,6 +217,20 @@
         button.addEventListener('click', () => setLang(button.dataset.lang));
     });
 
+    // Appearance: sun, moon or auto (follow the system, the default).
+    const schemeButtons = document.querySelectorAll('[data-scheme-set]');
+    const setScheme = (scheme) => {
+        if (scheme === 'auto') delete document.documentElement.dataset.scheme;
+        else document.documentElement.dataset.scheme = scheme;
+        schemeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.schemeSet === scheme)));
+        try {
+            if (scheme === 'auto') localStorage.removeItem('scheme');
+            else localStorage.setItem('scheme', scheme);
+        } catch (e) { /* private mode */ }
+    };
+    setScheme(document.documentElement.dataset.scheme || 'auto');
+    schemeButtons.forEach((button) => button.addEventListener('click', () => setScheme(button.dataset.schemeSet)));
+
     // "Save as PDF" prints the CV layout.
     document.querySelectorAll('[data-print]').forEach((button) => button.addEventListener('click', () => window.print()));
 
