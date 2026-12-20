@@ -180,9 +180,9 @@ ol {
     color: var(--ink-2);
 }
 
-/* Section labels read like code comments */
+/* Section labels read like Xcode MARK comments */
 .label.comment::before {
-    content: "// ";
+    content: "// MARK: - ";
     opacity: 0.55;
 }
 
@@ -550,7 +550,8 @@ ol {
     display: block;
 }
 
-/* A shell prompt above the name: "whoami" is typed, the name is the output */
+/* A line of SwiftUI above the name, in Xcode's dark colours: it is typed,
+   then the name "renders" like a live preview */
 .hero-name > small {
     display: block;
     margin-bottom: 1.4em;
@@ -563,10 +564,10 @@ ol {
     color: rgba(255, 255, 255, 0.62);
 }
 
-.hero-name > small b {
-    font-weight: 400;
-    color: #fff;
-}
+.swift .sw-type { color: #d0a8ff; }
+.swift .sw-str { color: #fc6a5d; }
+.swift .sw-fn { color: #a167e6; }
+.swift .sw-punc { color: rgba(255, 255, 255, 0.72); }
 
 .hero-name > span {
     transition: opacity 0.35s ease;

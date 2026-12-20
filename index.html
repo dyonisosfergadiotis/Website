@@ -24,13 +24,13 @@
         // Apply a saved appearance before first paint (auto = follow the system).
         try { var s = localStorage.getItem('scheme'); if (s === 'light' || s === 'dark') document.documentElement.dataset.scheme = s; } catch (e) {}
     </script>
-    <link rel="stylesheet" href="css/site.css?v=20261220-scheme">
+    <link rel="stylesheet" href="css/site.css?v=20261220-swift">
     <link rel="icon" type="image/svg+xml" href="icon/favicon.svg?v=2">
     <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png?v=2">
     <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png?v=2">
     <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png?v=2">
     <link rel="manifest" href="icon/site.webmanifest">
-    <script src="js/site.js?v=20261220-scheme" defer></script>
+    <script src="js/site.js?v=20261220-swift" defer></script>
 </head>
 
 <body>
@@ -65,7 +65,7 @@
                 </figure>
                 <div class="hero-shade" aria-hidden="true"></div>
 
-                <h1 class="hero-name" aria-label="Dyonisos Fergadiotis"><small aria-hidden="true">~/dortmund <b>$</b> <span data-type="1">whoami</span></small><span aria-hidden="true">Dyonisos</span><span class="hero-type" aria-hidden="true"><span data-type="2">Fergadiotis</span><i class="caret"></i></span></h1>
+                <h1 class="hero-name" aria-label="Dyonisos Fergadiotis"><small class="swift" aria-hidden="true"><span data-type="1"><span class="sw-type" data-tok>Text</span><span class="sw-punc" data-tok>(</span><span class="sw-str" data-tok>"Dyonisos Fergadiotis"</span><span class="sw-punc" data-tok>)</span><span class="sw-punc" data-tok>.</span><span class="sw-fn" data-tok>bold</span><span class="sw-punc" data-tok>()</span></span></small><span aria-hidden="true">Dyonisos</span><span class="hero-type" aria-hidden="true"><span data-type="2">Fergadiotis</span><i class="caret"></i></span></h1>
 
                 <div class="hero-intro" data-step="0.45 1">
                     <ul class="hero-roles">

@@ -138,25 +138,30 @@
         toggle?.setAttribute('aria-expanded', 'false');
     }));
 
-    // Terminal moment in the hero: "whoami" is typed, the first name appears
-    // as its output, then the surname is typed. The caret follows the typing.
+    // Hero: a line of SwiftUI is typed token by token, the first name appears
+    // as its "preview", then the surname is typed. The caret follows along.
     const typers = [...document.querySelectorAll('[data-type]')]
         .sort((x, y) => Number(x.dataset.type) - Number(y.dataset.type));
     const caret = document.querySelector('.caret');
     const heroName = document.querySelector('.hero-name');
     if (typers.length && !reduced) {
-        const texts = typers.map((el) => el.textContent);
-        typers.forEach((el) => { el.textContent = ''; });
+        const tokens = typers.map((el) => {
+            const parts = el.querySelectorAll('[data-tok]');
+            return (parts.length ? [...parts] : [el]).map((tok) => [tok, tok.textContent]);
+        });
+        tokens.flat().forEach(([tok]) => { tok.textContent = ''; });
         heroName?.classList.add('is-awaiting');
         const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         (async () => {
             for (let n = 0; n < typers.length; n += 1) {
-                const el = typers[n];
-                if (caret) el.after(caret);
                 await wait(n === 0 ? 600 : 380);
-                for (let i = 1; i <= texts[n].length; i += 1) {
-                    el.textContent = texts[n].slice(0, i);
-                    await wait(65 + Math.random() * 75);
+                // A typer is either plain text or a row of coloured tokens.
+                for (const [tok, text] of tokens[n]) {
+                    if (caret) tok.after(caret);
+                    for (let i = 1; i <= text.length; i += 1) {
+                        tok.textContent = text.slice(0, i);
+                        await wait(45 + Math.random() * 55);
+                    }
                 }
                 if (n === 0) {
                     await wait(260);
