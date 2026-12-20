@@ -142,7 +142,9 @@
                 card.style.viewTransitionName = `project-${index}`;
             });
             root.classList.add('in-page-transition');
-            document.startViewTransition(apply).finished.finally(() => {
+            const transition = document.startViewTransition(apply);
+            transition.ready.catch(() => {});
+            transition.finished.catch(() => {}).finally(() => {
                 root.classList.remove('in-page-transition');
                 document.querySelectorAll('[data-platforms]').forEach((card) => {
                     card.style.viewTransitionName = '';
