@@ -4,289 +4,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="description" content="Dyonisos Fergadiotis builds calm, native SwiftUI apps for iPhone, iPad, Mac and Apple Watch.">
-    <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-    <meta property="og:title" content="Dyonisos Fergadiotis · Native Apple Software">
-    <meta property="og:description" content="Native SwiftUI apps, widgets and practical tools for real-world workflows.">
+    <meta name="description" content="Dyonisos Fergadiotis – computer science student at TU Dortmund, IT support, and developer of native apps for iPhone, Mac and Apple Watch.">
+    <meta name="theme-color" content="#f2f0eb">
+    <meta property="og:title" content="Dyonisos Fergadiotis – CV &amp; Work">
+    <meta property="og:description" content="Computer science · IT support · Native Apple apps.">
     <meta property="og:url" content="https://dyonisosfergadiotis.de">
     <meta property="og:image" content="https://dyonisosfergadiotis.de/assets/dyonisos-fergadiotis-portrait.jpg">
-    <title>Dyonisos Fergadiotis · Native Apple Software</title>
+    <title>Dyonisos Fergadiotis – CV &amp; Work</title>
 
-    <link rel="stylesheet" href="css/ui.css?v=20261220-motion">
+    <link rel="stylesheet" href="css/site.css?v=20261220-cv">
     <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png">
     <link rel="manifest" href="icon/site.webmanifest">
-    <script src="js/ui.js?v=20261220-motion" defer></script>
+    <script src="js/site.js?v=20261220-cv" defer></script>
 </head>
 
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav-bar">
-        <div class="nav-inner">
-            <a class="nav-leading" href="#top" aria-label="Dyonisos Fergadiotis, home">
-                <span class="monogram" aria-hidden="true">DF</span>
-                <span>Dyonisos</span>
-            </a>
-            <span class="nav-title" aria-hidden="true">Portfolio</span>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-                <svg class="icon"><use href="assets/symbols.svg#menu"/></svg>
-            </button>
-            <nav class="nav-links" id="nav-links" aria-label="Sections">
-                <a href="#projects">Projects</a>
-                <a href="#about">About</a>
-                <a href="#path">Path</a>
-                <a href="#contact">Contact</a>
-            </nav>
-        </div>
+    <header class="nav" data-on="light">
+        <a class="nav-home" href="#top">Dyonisos Fergadiotis</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+        <nav class="nav-links" id="nav-links" aria-label="Sections">
+            <a href="#cv">CV</a>
+            <a href="#work">Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
     <main id="main">
-        <!-- Hero -->
-        <section class="home-hero page" id="top">
-            <div class="split">
-                <div>
-                    <p class="eyebrow reveal">Computer science · Support · Native apps</p>
-                    <h1 class="large-title reveal">Native software,<br><span class="tinted">thoughtfully built.</span></h1>
-                    <p class="body-lg reveal">I’m Dyonisos – a computer science student at TU Dortmund who turns frontline
-                        support experience into calm, reliable SwiftUI apps for iPhone, iPad, Mac and Apple Watch.</p>
-                    <div class="button-row reveal">
-                        <a class="btn btn-prominent" href="#projects">
-                            Explore projects
-                            <svg class="icon"><use href="assets/symbols.svg#arrow-down"/></svg>
-                        </a>
-                        <a class="btn btn-bordered" href="#contact">Get in touch</a>
-                    </div>
-                </div>
+        <!-- 1 · Hero: the name splits apart, the portrait moves aside, the intro flows in -->
+        <section class="hero" id="top" data-scene data-theme="light" style="--len: 230">
+            <div class="stage">
+                <p class="hero-name first" aria-hidden="true">Dyonisos</p>
+                <p class="hero-name last" aria-hidden="true">Fergadiotis</p>
+                <h1 class="sr-only">Dyonisos Fergadiotis</h1>
 
-                <figure class="portrait reveal">
+                <figure class="hero-photo">
                     <img src="assets/dyonisos-fergadiotis-portrait.jpg" alt="Portrait of Dyonisos Fergadiotis" width="460" height="460">
-                    <figcaption>
-                        <span class="monogram" aria-hidden="true">DF</span>
-                        <div>
-                            <strong>Dyonisos Fergadiotis</strong>
-                            <span>Dortmund, Germany</span>
-                        </div>
-                    </figcaption>
                 </figure>
+
+                <div class="hero-intro" data-step="0.42 1">
+                    <p class="lead">I study computer science, work in IT support and build native apps for iPhone, Mac and Apple Watch.</p>
+                    <p class="muted">Based in Dortmund. Close to the people who use software every day – and to what gets in their way.</p>
+                </div>
+
+                <div class="hero-meta label">
+                    <span>Computer Science · TU Dortmund</span>
+                    <span class="hide-sm">Service Desk &amp; 2nd Level</span>
+                    <span class="scroll-cue">Scroll <i></i></span>
+                </div>
             </div>
         </section>
 
-        <!-- Projects -->
-        <section class="section page" id="projects">
-            <div class="section-header">
-                <div class="reveal">
-                    <p class="eyebrow">Projects</p>
-                    <h2 class="title">Apps I’m building.</h2>
-                </div>
-                <div class="segmented reveal" data-picker="platform" role="group" aria-label="Filter by platform">
-                    <button type="button" data-value="all" aria-pressed="true">All</button>
-                    <button type="button" data-value="ios" aria-pressed="false">iOS</button>
-                    <button type="button" data-value="macos" aria-pressed="false">macOS</button>
-                    <button type="button" data-value="watchos" aria-pressed="false">watchOS</button>
-                </div>
-            </div>
-
-            <div class="project-grid">
-                <a class="card project-card reveal" href="projects/NF/NewsFeeder.html" data-platforms="ios" style="--tint: var(--teal)">
-                    <div class="project-card-body">
-                        <div class="project-card-head">
-                            <img class="app-icon vt-newsfeeder" src="AppIcons/NewsFeeder-current.png" alt="" width="56" height="56">
-                            <div>
-                                <h3>NewsFeeder</h3>
-                                <p>iPhone · iPad · Widgets</p>
-                            </div>
-                        </div>
-                        <p>A focused RSS reader that keeps trusted sources searchable, offline-ready and close at hand.</p>
-                        <span class="project-card-link">Learn more <svg class="icon"><use href="assets/symbols.svg#chevron-right"/></svg></span>
-                    </div>
-                    <div class="project-card-media">
-                        <img class="pair-left" src="projects/NF/AppViews/Feed-iPhone17ProMax.png" alt="" loading="lazy">
-                        <img class="pair-right" src="projects/NF/AppViews/Reader-iPhone17ProMax.png" alt="" loading="lazy">
-                    </div>
-                </a>
-
-                <a class="card project-card reveal" href="projects/PS/PayScope.html" data-platforms="ios macos watchos" style="--tint: var(--indigo)">
-                    <div class="project-card-body">
-                        <div class="project-card-head">
-                            <img class="app-icon vt-payscope" src="AppIcons/PayScope-current.png" alt="" width="56" height="56">
-                            <div>
-                                <h3>PayScope</h3>
-                                <p>iPhone · Mac · Apple Watch</p>
-                            </div>
-                        </div>
-                        <p>A shift workspace connecting working time, breaks, tips and expected earnings with the monthly picture.</p>
-                        <span class="project-card-link">Learn more <svg class="icon"><use href="assets/symbols.svg#chevron-right"/></svg></span>
-                    </div>
-                    <div class="project-card-media">
-                        <img src="projects/PS/AppViews/Calendar-2026.png" alt="" loading="lazy">
-                    </div>
-                </a>
-
-                <a class="card project-card reveal" href="projects/TS/TrackSaver.html" data-platforms="ios macos watchos" style="--tint: var(--green)">
-                    <div class="project-card-body">
-                        <div class="project-card-head">
-                            <img class="app-icon vt-tracksaver" src="AppIcons/TrackSaver-current.png" alt="" width="56" height="56">
-                            <div>
-                                <h3>TrackSaver</h3>
-                                <p>iPhone · Mac · Apple Watch</p>
-                            </div>
-                        </div>
-                        <p>Save the song that is playing to the right Spotify playlist and keep a history synced across devices.</p>
-                        <span class="project-card-link">Learn more <svg class="icon"><use href="assets/symbols.svg#chevron-right"/></svg></span>
-                    </div>
-                    <div class="project-card-media">
-                        <img src="projects/TS/AppViews/Connect-2026.png" alt="" loading="lazy">
-                    </div>
-                </a>
-
-                <a class="card project-card reveal" href="projects/WB/Wetterblatt.html" data-platforms="ios" style="--tint: var(--blue)">
-                    <div class="project-card-body">
-                        <div class="project-card-head">
-                            <img class="app-icon vt-wetterblatt" src="AppIcons/Wetterblatt-current.png" alt="" width="56" height="56">
-                            <div>
-                                <h3>Wetterblatt</h3>
-                                <p>iPhone · Widgets</p>
-                            </div>
-                        </div>
-                        <p>A privacy-friendly weather journal with timely forecasts that stay useful – and honest – offline.</p>
-                        <span class="project-card-link">Learn more <svg class="icon"><use href="assets/symbols.svg#chevron-right"/></svg></span>
-                    </div>
-                    <div class="project-card-media" aria-hidden="true">
-                        <div class="weather-widget">
-                            <div class="weather-widget-top">
-                                <div>
-                                    <span>Dortmund</span>
-                                    <strong>21°</strong>
-                                    <small>Mostly sunny · updated 12 min ago</small>
-                                </div>
-                                <svg class="icon weather-sun"><use href="assets/symbols.svg#sun"/></svg>
-                            </div>
-                            <div class="weather-hours">
-                                <span>Now<b>21°</b></span>
-                                <span>13<b>22°</b></span>
-                                <span>14<b>23°</b></span>
-                                <span>15<b>19°</b></span>
-                                <span>16<b>18°</b></span>
-                            </div>
-                        </div>
-                    </div>
-                </a>
+        <!-- 2 · Statement -->
+        <section class="statement" data-scene data-theme="dark" style="--len: 200">
+            <div class="stage">
+                <span class="label">How I work</span>
+                <p data-words="0.08 0.8">Support taught me where software fails people. Computer science taught me why. Now I build the kind that stays calm, works offline and explains itself.</p>
             </div>
         </section>
 
-        <!-- About -->
-        <section class="section page" id="about">
-            <div class="section-header">
-                <div class="reveal">
-                    <p class="eyebrow">About</p>
-                    <h2 class="title">Curious. Reliable. Solution-oriented.</h2>
-                </div>
-            </div>
-
-            <div class="about-grid">
-                <div class="stack">
-                    <div class="card reveal">
-                        <p>I’m a computer science undergraduate at TU Dortmund with a passion for native Apple
-                            experiences and operational tools that solve real problems.</p>
-                        <p>Working close to support teams and users helps me turn recurring pain points into intuitive
-                            products and better processes.</p>
+        <!-- 3 · CV -->
+        <section class="block" id="cv" data-theme="light">
+            <div class="wrap">
+                <div class="print-only print-header">
+                    <div>
+                        <h1>Dyonisos Fergadiotis</h1>
+                        <p>Computer science student · IT support · Native Apple apps</p>
+                        <p>dyonisosfergadiotis.de · linkedin.com/in/dyonisosfergadiotis · github.com/dyonisosfergadiotis</p>
                     </div>
+                    <img src="assets/dyonisos-fergadiotis-portrait.jpg" alt="">
+                </div>
 
-                    <div class="code-card reveal" aria-label="A SwiftUI view describing Dyonisos">
-                        <header><i></i><i></i><i></i>AboutMe.swift</header>
-<pre><code><span class="k">struct</span> <span class="t">AboutMe</span>: <span class="t">View</span> {
-    <span class="k">var</span> body: <span class="k">some</span> <span class="t">View</span> {
-        <span class="t">VStack</span>(alignment: .<span class="f">leading</span>) {
-            <span class="t">Text</span>(<span class="s">"Dyonisos Fergadiotis"</span>)
-                .<span class="f">font</span>(.<span class="f">largeTitle</span>.<span class="f">bold</span>())
-            <span class="t">Label</span>(<span class="s">"TU Dortmund"</span>, systemImage: <span class="s">"graduationcap"</span>)
-            <span class="t">Label</span>(<span class="s">"Service Desk"</span>, systemImage: <span class="s">"person.2"</span>)
-        }
-        .<span class="f">padding</span>(<span class="n">24</span>)
-        .<span class="f">background</span>(.<span class="f">ultraThinMaterial</span>)
-    }
-}</code></pre>
+                <div class="cv-head">
+                    <h2 class="headline" data-flow>Curriculum<br>Vitae</h2>
+                    <div class="actions" data-flow>
+                        <button class="pill" type="button" data-print>Save as PDF <span aria-hidden="true">↓</span></button>
+                        <a class="pill" href="https://www.linkedin.com/in/dyonisosfergadiotis/" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
 
-                <div class="reveal">
-                    <p class="list-header">My approach</p>
-                    <ul class="list">
-                        <li><div class="row"><span class="symbol orange"><svg class="icon"><use href="assets/symbols.svg#lightbulb"/></svg></span><div class="row-content"><strong>Understand the real problem</strong><span>Listen closely, ask better questions, find the actual need.</span></div></div></li>
-                        <li><div class="row"><span class="symbol blue"><svg class="icon"><use href="assets/symbols.svg#pencil"/></svg></span><div class="row-content"><strong>Design with clarity</strong><span>Flows and interactions that stay out of the way.</span></div></div></li>
-                        <li><div class="row"><span class="symbol green"><svg class="icon"><use href="assets/symbols.svg#hammer"/></svg></span><div class="row-content"><strong>Build native &amp; reliable</strong><span>Performant, accessible experiences with attention to detail.</span></div></div></li>
-                        <li><div class="row"><span class="symbol purple"><svg class="icon"><use href="assets/symbols.svg#refresh"/></svg></span><div class="row-content"><strong>Iterate &amp; improve</strong><span>Learn from feedback and keep making things better.</span></div></div></li>
-                    </ul>
+                <div class="cv-group">
+                    <h3 class="label" data-flow>Profile</h3>
+                    <p class="lead" data-flow>Detail-minded and calm under pressure. I listen closely, turn recurring problems into clear processes and ship native software with care for accessibility and reliability.</p>
+                </div>
 
-                    <div class="list-section">
-                        <p class="list-header">Toolbox</p>
-                        <ul class="chips">
-                            <li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>CloudKit</li><li>WidgetKit</li><li>App Intents</li><li>ActivityKit</li><li>Foundation Models</li>
-                        </ul>
+                <div class="cv-group">
+                    <h3 class="label" data-flow>Experience</h3>
+                    <div>
+                        <article class="cv-row" data-flow>
+                            <time>2025 – today</time>
+                            <div>
+                                <h3>Working Student, Service Desk &amp; 2nd Level</h3>
+                                <p>Handling support requests, solving incidents beyond the first level and working with colleagues to keep operations stable.</p>
+                            </div>
+                        </article>
+                        <article class="cv-row" data-flow>
+                            <time>2021 – 2025</time>
+                            <div>
+                                <h3>Retail &amp; Hospitality · REWE, Aramark</h3>
+                                <p>Customer communication, reliability in busy shifts and a sense for what people actually need.</p>
+                            </div>
+                        </article>
+                        <article class="cv-row" data-flow>
+                            <time>Ongoing</time>
+                            <div>
+                                <h3>Independent app development</h3>
+                                <p>Designing and building NewsFeeder, PayScope, TrackSaver and Wetterblatt for iPhone, Mac and Apple Watch.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="cv-group">
+                    <h3 class="label" data-flow>Education</h3>
+                    <div>
+                        <article class="cv-row" data-flow>
+                            <time>2022 – today</time>
+                            <div>
+                                <h3>B.Sc. Computer Science · TU Dortmund</h3>
+                                <p>Software engineering, algorithms and data structures, business administration.</p>
+                            </div>
+                        </article>
+                        <article class="cv-row" data-flow>
+                            <time>2022</time>
+                            <div>
+                                <h3>Abitur · Phoenix-Gymnasium</h3>
+                                <p>General university entrance qualification.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="cv-group">
+                    <h3 class="label" data-flow>Skills</h3>
+                    <div class="cv-skills">
+                        <div data-flow>
+                            <h3>Apple platforms</h3>
+                            <ul>
+                                <li>Swift &amp; SwiftUI</li>
+                                <li>SwiftData &amp; CloudKit</li>
+                                <li>WidgetKit, App Intents</li>
+                                <li>ActivityKit, Foundation Models</li>
+                            </ul>
+                        </div>
+                        <div data-flow>
+                            <h3>Support &amp; operations</h3>
+                            <ul>
+                                <li>1st &amp; 2nd level support</li>
+                                <li>Incident handling</li>
+                                <li>User communication</li>
+                                <li>Process improvement</li>
+                            </ul>
+                        </div>
+                        <div data-flow>
+                            <h3>Way of working</h3>
+                            <ul>
+                                <li>Understand the real problem</li>
+                                <li>Design for clarity</li>
+                                <li>Build native &amp; accessible</li>
+                                <li>Iterate on feedback</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Path -->
-        <section class="section page" id="path">
-            <div class="section-header">
-                <div class="reveal">
-                    <p class="eyebrow">Experience &amp; education</p>
-                    <h2 class="title">My path so far.</h2>
+        <!-- 4 · Work: horizontal track pinned while scrolling -->
+        <section class="work" id="work" data-scene data-theme="dark" style="--len: 420">
+            <div class="stage">
+                <div class="work-head">
+                    <h2 class="label">Selected work</h2>
+                    <span class="work-count">04 apps · iOS · macOS · watchOS</span>
                 </div>
-            </div>
 
-            <div class="grid-2">
-                <div class="reveal">
-                    <p class="list-header">Education</p>
-                    <ul class="list">
-                        <li><div class="row"><span class="symbol blue"><svg class="icon"><use href="assets/symbols.svg#graduation"/></svg></span><div class="row-content"><strong>B.Sc. Computer Science</strong><span>TU Dortmund · Software engineering, data structures, business administration</span></div><span class="row-detail">2022 – now</span></div></li>
-                        <li><div class="row"><span class="symbol gray"><svg class="icon"><use href="assets/symbols.svg#graduation"/></svg></span><div class="row-content"><strong>German Abitur</strong><span>Phoenix-Gymnasium · University entrance qualification</span></div><span class="row-detail">2022</span></div></li>
-                    </ul>
-                </div>
-                <div class="reveal">
-                    <p class="list-header">Work</p>
-                    <ul class="list">
-                        <li><div class="row"><span class="symbol indigo"><svg class="icon"><use href="assets/symbols.svg#briefcase"/></svg></span><div class="row-content"><strong>Working Student</strong><span>Service Desk &amp; 2nd Level · keeping operations stable</span></div><span class="row-detail">2025 – now</span></div></li>
-                        <li><div class="row"><span class="symbol orange"><svg class="icon"><use href="assets/symbols.svg#coffee"/></svg></span><div class="row-content"><strong>Retail &amp; Hospitality</strong><span>REWE &amp; Aramark · reliability and customer communication</span></div><span class="row-detail">2021 – 2025</span></div></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact -->
-        <section class="section page" id="contact">
-            <div class="card card-tinted contact-card reveal">
-                <div>
-                    <p class="eyebrow">Contact</p>
-                    <h2 class="title">Let’s build something great.</h2>
-                    <p class="body-lg" style="margin-top: 12px">Have an idea, an opportunity, or a workflow that deserves better software?</p>
-                </div>
-                <div class="button-row">
-                    <a class="btn btn-prominent" href="https://www.linkedin.com/in/dyonisosfergadiotis/" target="_blank" rel="noreferrer">
-                        LinkedIn <svg class="icon"><use href="assets/symbols.svg#arrow-up-right"/></svg>
+                <div class="track">
+                    <a class="project" data-focus href="projects/NF/NewsFeeder.html">
+                        <div class="project-visual">
+                            <div class="phone"><img src="projects/NF/AppViews/Feed-iPhone17ProMax.png" alt="" loading="lazy"></div>
+                        </div>
+                        <div class="project-copy">
+                            <img class="app-icon" src="AppIcons/NewsFeeder-current.png" alt="">
+                            <h3>NewsFeeder</h3>
+                            <span class="project-meta">01 · RSS reader · iPhone &amp; iPad</span>
+                            <p>Your sources in one quiet, chronological feed – searchable, offline-ready and one widget away.</p>
+                            <span class="link">View project <span aria-hidden="true">→</span></span>
+                        </div>
                     </a>
-                    <a class="btn btn-bordered" href="https://github.com/dyonisosfergadiotis" target="_blank" rel="noreferrer">
-                        GitHub <svg class="icon"><use href="assets/symbols.svg#arrow-up-right"/></svg>
+
+                    <a class="project" data-focus href="projects/PS/PayScope.html">
+                        <div class="project-visual">
+                            <div class="phone"><img src="projects/PS/AppViews/Calendar-2026.png" alt="" loading="lazy"></div>
+                        </div>
+                        <div class="project-copy">
+                            <img class="app-icon" src="AppIcons/PayScope-current.png" alt="">
+                            <h3>PayScope</h3>
+                            <span class="project-meta">02 · Shifts &amp; earnings · iPhone, Mac, Watch</span>
+                            <p>Working time, breaks, tips and expected pay – connected to the bigger picture of the month.</p>
+                            <span class="link">View project <span aria-hidden="true">→</span></span>
+                        </div>
+                    </a>
+
+                    <a class="project" data-focus href="projects/TS/TrackSaver.html">
+                        <div class="project-visual">
+                            <div class="phone"><img src="projects/TS/AppViews/Connect-2026.png" alt="" loading="lazy"></div>
+                        </div>
+                        <div class="project-copy">
+                            <img class="app-icon" src="AppIcons/TrackSaver-current.png" alt="">
+                            <h3>TrackSaver</h3>
+                            <span class="project-meta">03 · Spotify companion · iPhone, Mac, Watch</span>
+                            <p>Save the song that is playing to the right playlist – before it is gone.</p>
+                            <span class="link">View project <span aria-hidden="true">→</span></span>
+                        </div>
+                    </a>
+
+                    <a class="project" data-focus href="projects/WB/Wetterblatt.html">
+                        <div class="project-visual">
+                            <div class="sky" style="--w: min(22vw, 290px, 29vh)"><img src="projects/WB/celestial/sun.png" alt=""><span>21°</span></div>
+                        </div>
+                        <div class="project-copy">
+                            <img class="app-icon" src="AppIcons/Wetterblatt-current.png" alt="">
+                            <h3>Wetterblatt</h3>
+                            <span class="project-meta">04 · Weather journal · iPhone</span>
+                            <p>A calm forecast that stays honest about time – and useful offline.</p>
+                            <span class="link">View project <span aria-hidden="true">→</span></span>
+                        </div>
                     </a>
                 </div>
+            </div>
+        </section>
+
+        <!-- 5 · Contact -->
+        <section class="block contact" id="contact" data-theme="light">
+            <div class="wrap">
+                <h2 data-flow>Let’s<br>talk.</h2>
+                <p class="lead muted" data-flow style="max-width: 640px; margin-top: 32px">Open to working-student roles, internships and projects around native Apple software and better support tooling.</p>
+                <div class="contact-links">
+                    <a href="https://www.linkedin.com/in/dyonisosfergadiotis/" target="_blank" rel="noreferrer" data-flow><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
+                    <a href="https://github.com/dyonisosfergadiotis" target="_blank" rel="noreferrer" data-flow><span>GitHub</span><span aria-hidden="true">↗</span></a>
+                </div>
+                <footer class="footer site-footer">
+                    <span>© <span data-year>2026</span> Dyonisos Fergadiotis</span>
+                    <span>Dortmund, Germany</span>
+                </footer>
             </div>
         </section>
     </main>
-
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <span>© <span data-year>2026</span> Dyonisos Fergadiotis</span>
-            <nav aria-label="Footer">
-                <a href="https://www.linkedin.com/in/dyonisosfergadiotis/" target="_blank" rel="noreferrer">LinkedIn</a>
-                <a href="https://github.com/dyonisosfergadiotis" target="_blank" rel="noreferrer">GitHub</a>
-            </nav>
-        </div>
-    </footer>
 </body>
 
 </html>

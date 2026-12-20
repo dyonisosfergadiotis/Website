@@ -11,18 +11,22 @@ Personal portfolio for native Apple apps, live at [dyonisosfergadiotis.de](https
 
 ## Design
 
-A SwiftUI-inspired design system in a single stylesheet: system colors with automatic dark mode,
-inset grouped lists, segmented pickers, `.borderedProminent`-style buttons, material navigation bar
-and spring-like reveal motion (respecting reduced motion).
+An editorial, photographic CV. Full-page blocks alternate between paper and night; pinned scenes
+move objects with scroll progress and let text flow in and out, in the spirit of Apple's product
+pages. The CV section prints as a clean one-page PDF ("Save as PDF").
+
+Scroll choreography is declared in HTML and driven by `js/site.js`:
+`data-scene` (pinned section, exposes `--p`), `data-step`, `data-show`, `data-flow`,
+`data-words`, `data-focus` and `data-theme`. Everything respects reduced motion.
 
 ## Structure
 
 ```text
 .
 ├── index.html        Portfolio landing page
-├── css/ui.css        The shared design system for every page
-├── js/ui.js          Navigation bar, reveal motion, segmented pickers
-├── assets/           Portrait and the SF-Symbols-style icon sprite (symbols.svg)
+├── css/site.css      Styles for every page, incl. print CV
+├── js/site.js        Scroll choreography and navigation
+├── assets/           Portrait
 ├── AppIcons/         App icons (256 px web exports)
 ├── icon/             Favicons and web manifest
 ├── projects/         One product page per app, with screenshots

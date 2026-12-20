@@ -5,144 +5,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Wetterblatt is a privacy-friendly iOS weather journal with honest freshness states, offline forecasts and widgets.">
-    <meta property="og:title" content="Wetterblatt · Weather that stays honest about time.">
+    <meta name="theme-color" content="#0a0a0b">
+    <meta property="og:title" content="Wetterblatt – Weather that stays honest about time.">
     <meta property="og:image" content="https://dyonisosfergadiotis.de/AppIcons/Wetterblatt-current.png">
-    <title>Wetterblatt · Weather Journal</title>
-    <link rel="stylesheet" href="../../css/ui.css?v=20261220-motion">
+    <title>Wetterblatt – Weather that stays honest about time.</title>
+    <link rel="stylesheet" href="../../css/site.css?v=20261220-cv">
     <link rel="icon" type="image/png" href="../../AppIcons/Wetterblatt-current.png">
     <link rel="apple-touch-icon" href="../../AppIcons/Wetterblatt-current.png">
-    <script src="../../js/ui.js?v=20261220-motion" defer></script>
-    <script src="wetterblatt.js?v=20261220" defer></script>
+    <script src="../../js/site.js?v=20261220-cv" defer></script>
 </head>
 
-<body style="--tint: var(--blue)">
-    <a class="skip-link" href="#main">Skip to content</a>
+<body class="product" style="--tint: #4a9ff0">
+    <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav-bar">
-        <div class="nav-inner">
-            <a class="nav-leading nav-back" href="../../index.html#projects">
-                <svg class="icon"><use href="../../assets/symbols.svg#chevron-left"/></svg>Portfolio
-            </a>
-            <span class="nav-title" aria-hidden="true"><img src="../../AppIcons/Wetterblatt-current.png" alt="">Wetterblatt</span>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-                <svg class="icon"><use href="../../assets/symbols.svg#menu"/></svg>
-            </button>
-            <nav class="nav-links" id="nav-links" aria-label="Sections">
-                <a href="#forecast">Forecast</a>
-                <a href="#context">Context</a>
-                <a href="#widgets">Widgets</a>
-            </nav>
-        </div>
+    <header class="nav" data-on="dark">
+        <a class="nav-home" href="../../index.html#work">← All work</a>
+        <span class="nav-home"><img src="../../AppIcons/Wetterblatt-current.png" alt="">Wetterblatt</span>
     </header>
 
     <main id="main">
-        <section class="product-hero page">
-            <div class="split">
-                <div>
-                    <img class="app-icon xl reveal vt-wetterblatt" src="../../AppIcons/Wetterblatt-current.png" alt="Wetterblatt app icon" width="112" height="112">
-                    <h1 class="large-title reveal">Weather that stays<br><span>honest about time.</span></h1>
-                    <p class="body-lg reveal">A calm forecast for right now, the hours ahead and the days that need a little
-                        more planning.</p>
-                    <div class="button-row reveal">
-                        <a class="btn btn-prominent" href="#forecast">Explore Wetterblatt</a>
-                        <span class="badge badge-dot">Coming soon</span>
+        <section class="p-hero" data-scene data-theme="dark" style="--len: 210">
+            <div class="stage">
+                <div class="p-hero-glow"></div>
+                <div class="p-hero-title">
+                    <img class="app-icon" src="../../AppIcons/Wetterblatt-current.png" alt="">
+                    <h1>Wetterblatt</h1>
+                    <p>Weather that stays honest about time.</p>
+                </div>
+                <div class="p-hero-object">
+                    <div class="sky"><img src="celestial/sun.png" alt=""><span>21°</span></div>
+                </div>
+                <div class="p-hero-hint label"><span>Weather journal · iPhone &amp; widgets</span><span class="status">Coming soon</span></div>
+            </div>
+        </section>
+
+        <section class="block p-statement" data-theme="light">
+            <div class="wrap">
+                <p class="label" data-flow style="margin-bottom: 32px">Now and next</p>
+                <p data-words>The last useful forecast appears instantly. Fresh data replaces it quietly – and until then, Wetterblatt tells you exactly how old it is.</p>
+            </div>
+        </section>
+
+        <!-- The sun travels across the sky as you scroll; night falls, the moon appears -->
+        <section class="features" data-scene data-theme="dark" style="--len: 420">
+            <div class="stage">
+                <div class="feature-copy">
+                    <div data-step="0 0.34">
+                        <p class="label">01 · Morning</p>
+                        <h2>Understand the day before every metric.</h2>
+                        <p>Current conditions, the hours ahead and a ten-day view – tied to the location’s real local time.</p>
                     </div>
-                    <ul class="chips reveal" aria-label="Highlights">
-                        <li>iPhone</li><li>Widgets</li><li>Offline forecasts</li><li>No account</li>
-                    </ul>
+                    <div data-step="0.34 0.67">
+                        <p class="label">02 · Afternoon</p>
+                        <h2>Rain, wind, UV, air and pollen in context.</h2>
+                        <p>A rain nowcast shows when it starts and how long it lasts. Values come with what they mean for your day.</p>
+                    </div>
+                    <div data-step="0.67 1">
+                        <p class="label">03 · Night</p>
+                        <h2>Offline, and honest about it.</h2>
+                        <p>Cached forecasts stay available without a connection, clearly marked with their real update time.</p>
+                    </div>
                 </div>
-                <figure class="sky reveal" data-sky>
-                    <img src="celestial/sun.png" alt="Sun" data-celestial-icon>
-                    <figcaption data-celestial-caption>Your local time · Daylight</figcaption>
-                </figure>
+                <div class="feature-device">
+                    <div class="sky sky-scene">
+                        <img class="sun" src="celestial/sun.png" alt="">
+                        <div class="night"></div>
+                        <img class="moon" src="celestial/moon-waxing-gibbous.png" alt="">
+                        <span class="temp">21°<small>Updated 12 min ago</small></span>
+                    </div>
+                </div>
+                <div class="feature-progress" aria-hidden="true"></div>
             </div>
         </section>
 
-        <section class="section page" id="forecast">
-            <div class="split">
-                <div class="reveal">
-                    <p class="eyebrow">Now and next</p>
-                    <h2 class="title">Understand the moment before reading every metric.</h2>
-                    <p class="body-lg" style="margin-top: 16px">The latest local snapshot appears immediately, then
-                        refreshes in the background. Hourly changes and a ten-day comparison stay tied to the location’s
-                        real local time.</p>
+        <section class="block" data-theme="light">
+            <div class="wrap">
+                <h2 class="headline" data-flow>Native, local first, no custom backend.</h2>
+                <div class="details">
+                    <div data-flow><h3>Widgets</h3><p>Current, hourly, rain and week – each with its freshness state.</p></div>
+                    <div data-flow><h3>No account</h3><p>Locations and preferences stay in local documents on your device.</p></div>
+                    <div data-flow><h3>Open-Meteo</h3><p>Forecast, air-quality and pollen data from an open source.</p></div>
                 </div>
-                <div class="card card-tinted reveal">
-                    <span class="symbol lg" style="background: rgba(255,255,255,.2)"><svg class="icon"><use href="../../assets/symbols.svg#refresh"/></svg></span>
-                    <p class="eyebrow">Cache first · refresh second</p>
-                    <h3 class="title-3">The last useful forecast appears instantly.</h3>
-                    <p style="margin-top: 8px">Fresh data replaces it quietly. Until then, Wetterblatt shows exactly when the
-                        visible snapshot was updated.</p>
-                </div>
+                <p class="built-with" data-flow><span class="label">Built with</span>Swift 6 · SwiftUI · Concurrency · Core Location · MapKit · WidgetKit</p>
             </div>
         </section>
 
-        <section class="section page" id="context">
-            <div class="section-header reveal">
-                <div>
-                    <p class="eyebrow">Useful context</p>
-                    <h2 class="title">Rain, wind, UV, air and pollen – in the context of the day.</h2>
-                </div>
-            </div>
-            <div class="grid-4">
-                <article class="card feature-card reveal"><span class="symbol lg"><svg class="icon"><use href="../../assets/symbols.svg#rain"/></svg></span><h3>Rain nowcast</h3><p>When it starts, how intense it gets and whether it’s a shower or a longer spell.</p></article>
-                <article class="card feature-card reveal"><span class="symbol lg" style="background: var(--orange)"><svg class="icon"><use href="../../assets/symbols.svg#sun"/></svg></span><h3>Wind &amp; UV</h3><p>Values with a consequence – explained for the day ahead.</p></article>
-                <article class="card feature-card reveal"><span class="symbol lg" style="background: var(--teal)"><svg class="icon"><use href="../../assets/symbols.svg#wind"/></svg></span><h3>Air quality</h3><p>The important signal in plain language, not a wall of measurements.</p></article>
-                <article class="card feature-card reveal"><span class="symbol lg" style="background: var(--green)"><svg class="icon"><use href="../../assets/symbols.svg#leaf"/></svg></span><h3>Pollen</h3><p>Types follow place and season instead of a generic score.</p></article>
-            </div>
-        </section>
-
-        <section class="section page" id="widgets">
-            <div class="split reverse">
-                <div class="reveal">
-                    <p class="eyebrow">Widgets</p>
-                    <h2 class="title">The forecast becomes part of the Home Screen.</h2>
-                    <p class="body-lg" style="margin-top: 16px">Every format reads from the same local snapshot as the app –
-                        including clear offline and freshness states.</p>
-                </div>
-                <div class="reveal">
-                    <p class="list-header">Home &amp; Lock Screen</p>
-                    <ul class="list">
-                        <li><div class="row"><span class="symbol orange"><svg class="icon"><use href="../../assets/symbols.svg#sun"/></svg></span><div class="row-content"><strong>Current</strong></div><span class="row-detail">21° · Sunny</span></div></li>
-                        <li><div class="row"><span class="symbol"><svg class="icon"><use href="../../assets/symbols.svg#clock"/></svg></span><div class="row-content"><strong>Hourly</strong></div><span class="row-detail">Next 6 hours</span></div></li>
-                        <li><div class="row"><span class="symbol teal"><svg class="icon"><use href="../../assets/symbols.svg#rain"/></svg></span><div class="row-content"><strong>Rain</strong></div><span class="row-detail">From 15:00</span></div></li>
-                        <li><div class="row"><span class="symbol indigo"><svg class="icon"><use href="../../assets/symbols.svg#calendar"/></svg></span><div class="row-content"><strong>Week</strong></div><span class="row-detail">10 days</span></div></li>
-                    </ul>
-                    <p class="list-footer">Each widget carries its freshness state with it.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section page">
-            <div class="split">
-                <div class="reveal">
-                    <p class="eyebrow">Technology &amp; privacy</p>
-                    <h2 class="title">Native, local first, no custom backend.</h2>
-                    <p class="body-lg" style="margin-top: 16px">Forecast, air-quality and pollen data come from Open-Meteo.
-                        Locations, preferences and cached forecasts stay in local documents – no Wetterblatt account required.</p>
-                </div>
-                <ul class="chips reveal">
-                    <li>Swift 6</li><li>SwiftUI</li><li>Concurrency</li><li>Core Location</li><li>MapKit</li><li>WidgetKit</li><li>Open-Meteo</li>
-                </ul>
-            </div>
-        </section>
-
-        <section class="closing page">
-            <img class="app-icon reveal" src="../../AppIcons/Wetterblatt-current.png" alt="">
-            <h2 class="title reveal">A forecast that remembers<br>what time means.</h2>
-            <div class="button-row reveal">
-                <span class="badge badge-dot">Coming soon to the App Store</span>
-                <a class="btn btn-bordered" href="../../index.html#projects">More projects</a>
-            </div>
+        <section class="block closing" data-theme="dark">
+            <img class="app-icon" src="../../AppIcons/Wetterblatt-current.png" alt="" data-flow>
+            <h2 class="headline" data-flow>A forecast that remembers what time means.</h2>
+            <p class="status" data-flow>Coming soon to the App Store</p>
+            <nav class="next" aria-label="More projects">
+                <a href="../TS/TrackSaver.html">← TrackSaver</a>
+                <a href="../../index.html#work">All work →</a>
+            </nav>
         </section>
     </main>
-
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <a href="../../index.html">Dyonisos Fergadiotis</a>
-            <span>Wetterblatt · © <span data-year>2026</span></span>
-        </div>
-    </footer>
 </body>
 
 </html>

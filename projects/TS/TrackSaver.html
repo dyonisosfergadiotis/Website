@@ -5,111 +5,98 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="TrackSaver saves the song playing on Spotify to the right playlist and keeps a synced history across Apple devices.">
-    <meta property="og:title" content="TrackSaver · Save the song before it is gone.">
+    <meta name="theme-color" content="#0a0a0b">
+    <meta property="og:title" content="TrackSaver – Save the song before it is gone.">
     <meta property="og:image" content="https://dyonisosfergadiotis.de/AppIcons/TrackSaver-current.png">
-    <title>TrackSaver · Save the song before it is gone</title>
-    <link rel="stylesheet" href="../../css/ui.css?v=20261220-motion">
+    <title>TrackSaver – Save the song before it is gone.</title>
+    <link rel="stylesheet" href="../../css/site.css?v=20261220-cv">
     <link rel="icon" type="image/png" href="../../AppIcons/TrackSaver-current.png">
     <link rel="apple-touch-icon" href="../../AppIcons/TrackSaver-current.png">
-    <script src="../../js/ui.js?v=20261220-motion" defer></script>
+    <script src="../../js/site.js?v=20261220-cv" defer></script>
 </head>
 
-<body style="--tint: var(--green)">
-    <a class="skip-link" href="#main">Skip to content</a>
+<body class="product" style="--tint: #1ed760">
+    <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav-bar">
-        <div class="nav-inner">
-            <a class="nav-leading nav-back" href="../../index.html#projects">
-                <svg class="icon"><use href="../../assets/symbols.svg#chevron-left"/></svg>Portfolio
-            </a>
-            <span class="nav-title" aria-hidden="true"><img src="../../AppIcons/TrackSaver-current.png" alt="">TrackSaver</span>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-                <svg class="icon"><use href="../../assets/symbols.svg#menu"/></svg>
-            </button>
-            <nav class="nav-links" id="nav-links" aria-label="Sections">
-                <a href="#save">Save</a>
-                <a href="#history">History</a>
-                <a href="#devices">Devices</a>
-            </nav>
-        </div>
+    <header class="nav" data-on="dark">
+        <a class="nav-home" href="../../index.html#work">← All work</a>
+        <span class="nav-home"><img src="../../AppIcons/TrackSaver-current.png" alt="">TrackSaver</span>
     </header>
 
     <main id="main">
-        <section class="product-hero page">
-            <div class="split">
-                <div>
-                    <img class="app-icon xl reveal vt-tracksaver" src="../../AppIcons/TrackSaver-current.png" alt="TrackSaver app icon" width="112" height="112">
-                    <h1 class="large-title reveal">Keep the track.<br><span>Skip the detour.</span></h1>
-                    <p class="body-lg reveal">Save what is playing on Spotify to the playlist you choose, then find every
-                        save again in a history that follows you across devices.</p>
-                    <div class="button-row reveal">
-                        <a class="btn btn-prominent" href="#save">See how it works</a>
-                        <span class="badge badge-dot">In development</span>
+        <section class="p-hero" data-scene data-theme="dark" style="--len: 210">
+            <div class="stage">
+                <div class="p-hero-glow"></div>
+                <div class="p-hero-title">
+                    <img class="app-icon" src="../../AppIcons/TrackSaver-current.png" alt="">
+                    <h1>TrackSaver</h1>
+                    <p>Keep the track. Skip the detour.</p>
+                </div>
+                <div class="p-hero-object">
+                    <div class="phone"><img src="AppViews/Connect-2026.png" alt="TrackSaver Spotify connection screen"></div>
+                </div>
+                <div class="p-hero-hint label"><span>Spotify companion · iPhone, Mac, Watch</span><span class="status">In development</span></div>
+            </div>
+        </section>
+
+        <section class="block p-statement" data-theme="light">
+            <div class="wrap">
+                <p class="label" data-flow style="margin-bottom: 32px">One focused action</p>
+                <p data-words>The song is playing. You like it. TrackSaver puts it in the right playlist – before the moment and the track are gone.</p>
+            </div>
+        </section>
+
+        <section class="features" data-scene data-theme="dark" style="--len: 400">
+            <div class="stage">
+                <div class="feature-copy">
+                    <div data-step="0 0.34">
+                        <p class="label">01 · Save now</p>
+                        <h2>One tap. Right playlist.</h2>
+                        <p>Capture the current Spotify track from the app, a widget or Control Center.</p>
                     </div>
-                    <ul class="chips reveal" aria-label="Platforms">
-                        <li>iPhone</li><li>Mac</li><li>Apple Watch</li><li>Widgets</li>
-                    </ul>
-                </div>
-                <div class="glow reveal">
-                    <div class="device">
-                        <img src="AppViews/Connect-2026.png" alt="TrackSaver Spotify connection screen on iPhone">
+                    <div data-step="0.34 0.67">
+                        <p class="label">02 · Choose precisely</p>
+                        <h2>No more cleaning up “Liked Songs”.</h2>
+                        <p>Send each track to the playlist that fits instead of sorting a generic collection later.</p>
+                    </div>
+                    <div data-step="0.67 1">
+                        <p class="label">03 · Keep the trail</p>
+                        <h2>A history that follows you.</h2>
+                        <p>Saved, removed and restored tracks stay understandable – synced through iCloud across your devices.</p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section class="section page" id="save">
-            <div class="statement reveal">
-                <p class="eyebrow">One focused action</p>
-                <h2 class="title">The song is playing.<br>TrackSaver handles the rest.</h2>
-                <p class="body-lg">Connect Spotify once, choose the destination playlist and save the current track
-                    without breaking the moment.</p>
-            </div>
-        </section>
-
-        <section class="section page" id="history">
-            <div class="grid-3">
-                <article class="card feature-card reveal"><span class="symbol lg"><svg class="icon"><use href="../../assets/symbols.svg#plus"/></svg></span><h3>Save now</h3><p>Capture the current track with one clear action in the app, a widget or Control Center.</p></article>
-                <article class="card feature-card reveal"><span class="symbol lg"><svg class="icon"><use href="../../assets/symbols.svg#music"/></svg></span><h3>Choose precisely</h3><p>Send a track to the playlist that fits instead of cleaning up a generic collection later.</p></article>
-                <article class="card feature-card reveal"><span class="symbol lg"><svg class="icon"><use href="../../assets/symbols.svg#history"/></svg></span><h3>Keep the trail</h3><p>A synced history makes saved, removed and restored tracks understandable everywhere.</p></article>
-            </div>
-        </section>
-
-        <section class="section page" id="devices">
-            <div class="split">
-                <div class="reveal">
-                    <p class="eyebrow">Across Apple devices</p>
-                    <h2 class="title">Close to the music, wherever it is playing.</h2>
-                    <p class="body-lg" style="margin-top: 16px">The same focused save flow on iPhone, Mac and Apple Watch.
-                        Widgets and App Intents keep the action available before the track changes.</p>
+                <div class="feature-device">
+                    <div class="phone tilt"><img src="AppViews/Connect-2026.png" alt="TrackSaver on iPhone" loading="lazy"></div>
                 </div>
-                <ul class="list reveal">
-                    <li><div class="row"><span class="symbol"><svg class="icon"><use href="../../assets/symbols.svg#iphone"/></svg></span><div class="row-content"><strong>iOS app</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                    <li><div class="row"><span class="symbol gray"><svg class="icon"><use href="../../assets/symbols.svg#laptop"/></svg></span><div class="row-content"><strong>macOS app</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                    <li><div class="row"><span class="symbol orange"><svg class="icon"><use href="../../assets/symbols.svg#watch"/></svg></span><div class="row-content"><strong>watchOS app</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                    <li><div class="row"><span class="symbol indigo"><svg class="icon"><use href="../../assets/symbols.svg#switch"/></svg></span><div class="row-content"><strong>Control Center</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                    <li><div class="row"><span class="symbol teal"><svg class="icon"><use href="../../assets/symbols.svg#widgets"/></svg></span><div class="row-content"><strong>Widgets</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                    <li><div class="row"><span class="symbol blue"><svg class="icon"><use href="../../assets/symbols.svg#cloud"/></svg></span><div class="row-content"><strong>iCloud history</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                </ul>
+                <div class="feature-progress" aria-hidden="true"></div>
             </div>
         </section>
 
-        <section class="closing page">
-            <img class="app-icon reveal" src="../../AppIcons/TrackSaver-current.png" alt="">
-            <h2 class="title reveal">Save the song before it is gone.</h2>
-            <div class="button-row reveal">
-                <span class="badge badge-dot">In development</span>
-                <a class="btn btn-bordered" href="../../index.html#projects">More projects</a>
+        <section class="block" data-theme="light">
+            <div class="wrap">
+                <h2 class="headline" data-flow>Close to the music, wherever it plays.</h2>
+                <div class="details">
+                    <div data-flow><h3>iPhone</h3><p>The full save flow, history and playlist choice.</p></div>
+                    <div data-flow><h3>Mac</h3><p>Save while you work, without switching apps.</p></div>
+                    <div data-flow><h3>Apple Watch</h3><p>Save the current track straight from your wrist.</p></div>
+                    <div data-flow><h3>Widgets</h3><p>The save action on the Home and Lock Screen.</p></div>
+                    <div data-flow><h3>Control Center</h3><p>A focused App Intent – one tap from anywhere.</p></div>
+                    <div data-flow><h3>iCloud history</h3><p>The same history on every device.</p></div>
+                </div>
+                <p class="built-with" data-flow><span class="label">Built with</span>Swift · SwiftUI · App Intents · WidgetKit · CloudKit</p>
             </div>
+        </section>
+
+        <section class="block closing" data-theme="dark">
+            <img class="app-icon" src="../../AppIcons/TrackSaver-current.png" alt="" data-flow>
+            <h2 class="headline" data-flow>Save the song before it is gone.</h2>
+            <p class="status" data-flow>In development</p>
+            <nav class="next" aria-label="More projects">
+                <a href="../PS/PayScope.html">← PayScope</a>
+                <a href="../WB/Wetterblatt.html">Next: Wetterblatt →</a>
+            </nav>
         </section>
     </main>
-
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <a href="../../index.html">Dyonisos Fergadiotis</a>
-            <span>TrackSaver · © <span data-year>2026</span></span>
-        </div>
-    </footer>
 </body>
 
 </html>

@@ -5,198 +5,113 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="NewsFeeder is a focused RSS reader for iPhone with offline reading, search, on-device summaries and widgets.">
-    <meta property="og:title" content="NewsFeeder · Your sources. One focused feed.">
+    <meta name="theme-color" content="#0a0a0b">
+    <meta property="og:title" content="NewsFeeder – Your sources. One focused feed.">
     <meta property="og:image" content="https://dyonisosfergadiotis.de/AppIcons/NewsFeeder-current.png">
-    <title>NewsFeeder · Focused RSS Reader for iPhone</title>
-    <link rel="stylesheet" href="../../css/ui.css?v=20261220-motion">
+    <title>NewsFeeder – Your sources. One focused feed.</title>
+    <link rel="stylesheet" href="../../css/site.css?v=20261220-cv">
     <link rel="icon" type="image/png" href="../../AppIcons/NewsFeeder-current.png">
     <link rel="apple-touch-icon" href="../../AppIcons/NewsFeeder-current.png">
-    <script src="../../js/ui.js?v=20261220-motion" defer></script>
+    <script src="../../js/site.js?v=20261220-cv" defer></script>
 </head>
 
-<body style="--tint: var(--teal)">
-    <a class="skip-link" href="#main">Skip to content</a>
+<body class="product" style="--tint: #3fb8cf">
+    <a class="skip" href="#main">Skip to content</a>
 
-    <header class="nav-bar">
-        <div class="nav-inner">
-            <a class="nav-leading nav-back" href="../../index.html#projects">
-                <svg class="icon"><use href="../../assets/symbols.svg#chevron-left"/></svg>Portfolio
-            </a>
-            <span class="nav-title" aria-hidden="true"><img src="../../AppIcons/NewsFeeder-current.png" alt="">NewsFeeder</span>
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-                <svg class="icon"><use href="../../assets/symbols.svg#menu"/></svg>
-            </button>
-            <nav class="nav-links" id="nav-links" aria-label="Sections">
-                <a href="#reading">Reading</a>
-                <a href="#widgets">Widgets</a>
-                <a href="#privacy">Privacy</a>
-            </nav>
-        </div>
+    <header class="nav" data-on="dark">
+        <a class="nav-home" href="../../index.html#work">← All work</a>
+        <span class="nav-home"><img src="../../AppIcons/NewsFeeder-current.png" alt="">NewsFeeder</span>
     </header>
 
     <main id="main">
-        <section class="product-hero page">
-            <div class="split">
-                <div>
-                    <img class="app-icon xl reveal vt-newsfeeder" src="../../AppIcons/NewsFeeder-current.png" alt="NewsFeeder app icon" width="112" height="112">
-                    <h1 class="large-title reveal">Your sources.<br><span>One focused feed.</span></h1>
-                    <p class="body-lg reveal">Follow the publications you choose, keep articles ready offline and return to
-                        what matters – without an algorithm deciding for you.</p>
-                    <div class="button-row reveal">
-                        <a class="btn btn-prominent" href="#reading">Explore the app</a>
-                        <span class="badge badge-dot">Coming soon</span>
-                    </div>
-                    <ul class="chips reveal" aria-label="Highlights">
-                        <li>iPhone &amp; iPad</li><li>Home &amp; Lock Screen widgets</li><li>Offline-ready</li>
-                    </ul>
+        <!-- Hero: the title lifts away, the phone rises into view -->
+        <section class="p-hero" data-scene data-theme="dark" style="--len: 210">
+            <div class="stage">
+                <div class="p-hero-glow"></div>
+                <div class="p-hero-title">
+                    <img class="app-icon" src="../../AppIcons/NewsFeeder-current.png" alt="">
+                    <h1>NewsFeeder</h1>
+                    <p>Your sources. One focused feed.</p>
                 </div>
-                <div class="glow reveal">
-                    <div class="device">
-                        <img src="AppViews/Feed-iPhone17ProMax.png" alt="NewsFeeder feed with articles from selected publications">
-                    </div>
+                <div class="p-hero-object">
+                    <div class="phone"><img src="AppViews/Feed-iPhone17ProMax.png" alt="NewsFeeder feed on iPhone"></div>
                 </div>
+                <div class="p-hero-hint label"><span>RSS reader for iPhone &amp; iPad</span><span class="status">Coming soon</span></div>
             </div>
         </section>
 
-        <section class="section page">
-            <div class="statement reveal">
-                <p class="eyebrow">Curate</p>
-                <h2 class="title">Build a feed around the sources you trust.</h2>
-                <p class="body-lg">Add RSS and Atom feeds, give them a color, and bring every publication into one
-                    chronological stream. NewsFeeder remembers what you have read without reshaping the feed around engagement.</p>
+        <!-- Statement -->
+        <section class="block p-statement" data-theme="light">
+            <div class="wrap">
+                <p class="label" data-flow style="margin-bottom: 32px">Why NewsFeeder</p>
+                <p data-words>Follow the publications you choose. Keep articles ready offline. Return to what matters – without an algorithm deciding for you.</p>
             </div>
         </section>
 
-        <section class="section page">
-            <div class="split">
-                <div class="reveal">
-                    <p class="eyebrow">Start</p>
-                    <h2 class="title">A clear beginning before the first feed arrives.</h2>
-                    <p class="body-lg" style="margin-top: 16px">Onboarding explains the reading model first, then guides you to the
-                        sources you actually want. No account wall and no algorithmic setup.</p>
-                    <ul class="chips" style="margin-top: 24px">
-                        <li>Your sources</li><li>Chronological</li><li>Skip anytime</li>
-                    </ul>
-                </div>
-                <div class="glow reveal">
-                    <div class="device sm">
-                        <img src="AppViews/Onboarding-2026.png" alt="NewsFeeder onboarding on iPhone" loading="lazy">
+        <!-- Features: phone pinned, screens and copy change while scrolling -->
+        <section class="features" data-scene data-theme="light" style="--len: 460">
+            <div class="stage">
+                <div class="feature-copy">
+                    <div data-step="0 0.25">
+                        <p class="label">01 · Start</p>
+                        <h2>A clear beginning before the first feed.</h2>
+                        <p>Onboarding explains the reading model first, then guides you to the sources you actually want. No account wall.</p>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section page" id="reading">
-            <div class="split reverse">
-                <div class="reveal">
-                    <p class="eyebrow">Read</p>
-                    <h2 class="title">A reader designed to stay out of the way.</h2>
-                    <p class="body-lg" style="margin: 16px 0 28px">Open an article in a dedicated reader with adjustable
-                        typography, reading time and progress.</p>
-                    <ul class="list">
-                        <li><div class="row"><span class="symbol"><svg class="icon"><use href="../../assets/symbols.svg#text-size"/></svg></span><div class="row-content"><strong>Typography</strong><span>Adjustable for comfortable long-form reading</span></div></div></li>
-                        <li><div class="row"><span class="symbol orange"><svg class="icon"><use href="../../assets/symbols.svg#bookmark"/></svg></span><div class="row-content"><strong>Bookmarks</strong><span>Keep important stories within reach</span></div></div></li>
-                        <li><div class="row"><span class="symbol gray"><svg class="icon"><use href="../../assets/symbols.svg#offline"/></svg></span><div class="row-content"><strong>Offline cache</strong><span>Preload articles before the connection drops</span></div></div></li>
-                    </ul>
-                </div>
-                <div class="glow reveal">
-                    <div class="device sm">
-                        <img src="AppViews/Reader-iPhone17ProMax.png" alt="NewsFeeder article reader" loading="lazy">
+                    <div data-step="0.25 0.5">
+                        <p class="label">02 · Curate</p>
+                        <h2>Every source in one chronological stream.</h2>
+                        <p>Add RSS and Atom feeds, give them a color and read them in order – nothing reshaped around engagement.</p>
+                    </div>
+                    <div data-step="0.5 0.75">
+                        <p class="label">03 · Read</p>
+                        <h2>A reader that stays out of the way.</h2>
+                        <p>Adjustable typography, reading time and progress. Bookmark it, share it or open the original.</p>
+                    </div>
+                    <div data-step="0.75 1">
+                        <p class="label">04 · Find</p>
+                        <h2>Search and pick up where you left off.</h2>
+                        <p>Search titles, content and authors, or narrow the stream to unread, bookmarks or today.</p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section class="section page">
-            <div class="split">
-                <div class="reveal">
-                    <p class="eyebrow">Find</p>
-                    <h2 class="title">Search, filter and pick up where you left off.</h2>
-                    <p class="body-lg" style="margin: 16px 0 24px">Search titles, content and authors. Narrow the stream to
-                        unread stories, bookmarks or today’s updates.</p>
-                    <div class="segmented" role="group" aria-label="Example feed filters">
-                        <button type="button" aria-pressed="true">All</button>
-                        <button type="button" aria-pressed="false">Unread</button>
-                        <button type="button" aria-pressed="false">Bookmarks</button>
-                        <button type="button" aria-pressed="false">Today</button>
+                <div class="feature-device">
+                    <div class="phone">
+                        <img src="AppViews/Onboarding-2026.png" alt="Onboarding" data-show="0 0.25">
+                        <img src="AppViews/Feed-iPhone17ProMax.png" alt="Feed" data-show="0.25 0.5" loading="lazy">
+                        <img src="AppViews/Reader-iPhone17ProMax.png" alt="Reader" data-show="0.5 0.75" loading="lazy">
+                        <img src="AppViews/Search.png" alt="Search" data-show="0.75 1" loading="lazy">
                     </div>
                 </div>
-                <div class="glow reveal">
-                    <div class="device sm">
-                        <img src="AppViews/Search.png" alt="NewsFeeder search with article results" loading="lazy">
-                    </div>
-                </div>
+                <div class="feature-progress" aria-hidden="true"></div>
             </div>
         </section>
 
-        <section class="section page">
-            <div class="card card-tinted reveal" style="padding: clamp(32px, 6vw, 64px)">
-                <span class="symbol lg" style="background: rgba(255,255,255,.2)"><svg class="icon"><use href="../../assets/symbols.svg#sparkles"/></svg></span>
-                <p class="eyebrow">Understand · on supported devices</p>
-                <h2 class="title">A quick briefing, generated on device.</h2>
-                <p class="body-lg" style="margin-top: 16px; max-width: 640px">Apple Foundation Models create a concise summary
-                    without sending the article to a custom AI backend. Use it as orientation – the original article
-                    stays the source.</p>
+        <!-- Details -->
+        <section class="block" data-theme="dark">
+            <div class="wrap">
+                <h2 class="headline" data-flow>Quiet by design.</h2>
+                <div class="details">
+                    <div data-flow><h3>On-device summaries</h3><p>Apple Foundation Models create a short briefing without sending the article to a custom AI backend.</p></div>
+                    <div data-flow><h3>Widgets</h3><p>Small, medium, large and Lock Screen – the next article is one tap away.</p></div>
+                    <div data-flow><h3>Offline cache</h3><p>Articles are preloaded and stay readable when the connection drops.</p></div>
+                    <div data-flow><h3>No advertising profile</h3><p>No tracking, no engagement ranking, no custom account backend.</p></div>
+                    <div data-flow><h3>Optional iCloud sync</h3><p>CloudKit keeps sources and bookmarks in sync across your devices.</p></div>
+                    <div data-flow><h3>Bookmarks</h3><p>Keep important stories within reach and come back later.</p></div>
+                </div>
+                <p class="built-with" data-flow><span class="label">Built with</span>Swift · SwiftUI · SwiftData · CloudKit · WidgetKit · App Intents · Foundation Models</p>
             </div>
         </section>
 
-        <section class="section page" id="widgets">
-            <div class="section-header reveal">
-                <div>
-                    <p class="eyebrow">Widgets</p>
-                    <h2 class="title">The next article is already waiting.</h2>
-                    <p class="body-lg">Open the latest story straight from the Home Screen or Lock Screen.</p>
-                </div>
-            </div>
-            <div class="grid-4">
-                <article class="card feature-card reveal"><span class="symbol lg"><svg class="icon"><use href="../../assets/symbols.svg#widgets"/></svg></span><h3>Small</h3><p>One story, ready – straight from a chosen feed or filter.</p></article>
-                <article class="card feature-card reveal"><span class="symbol lg"><svg class="icon"><use href="../../assets/symbols.svg#list"/></svg></span><h3>Medium</h3><p>Headlines and source colors make the next read recognizable.</p></article>
-                <article class="card feature-card reveal"><span class="symbol lg"><svg class="icon"><use href="../../assets/symbols.svg#newspaper"/></svg></span><h3>Large</h3><p>More stories, the same order, deep links into each article.</p></article>
-                <article class="card feature-card reveal"><span class="symbol lg"><svg class="icon"><use href="../../assets/symbols.svg#lock"/></svg></span><h3>Lock Screen</h3><p>A quiet reading shortcut instead of another notification.</p></article>
-            </div>
-        </section>
-
-        <section class="section page" id="privacy">
-            <div class="split">
-                <div class="reveal">
-                    <p class="eyebrow">Private by design</p>
-                    <h2 class="title">Useful even when the connection is not.</h2>
-                    <p class="body-lg" style="margin-top: 16px">A local article cache for offline reading, no advertising
-                        profile and no custom account backend. Optional iCloud sync uses Apple’s CloudKit.</p>
-                </div>
-                <div class="reveal">
-                    <ul class="list">
-                        <li><div class="row"><span class="symbol green"><svg class="icon"><use href="../../assets/symbols.svg#shield"/></svg></span><div class="row-content"><strong>No advertising profile</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                        <li><div class="row"><span class="symbol gray"><svg class="icon"><use href="../../assets/symbols.svg#person"/></svg></span><div class="row-content"><strong>No custom account backend</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                        <li><div class="row"><span class="symbol orange"><svg class="icon"><use href="../../assets/symbols.svg#offline"/></svg></span><div class="row-content"><strong>Local offline cache</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                        <li><div class="row"><span class="symbol blue"><svg class="icon"><use href="../../assets/symbols.svg#cloud"/></svg></span><div class="row-content"><strong>Optional iCloud sync</strong></div><svg class="icon row-check"><use href="../../assets/symbols.svg#check"/></svg></div></li>
-                    </ul>
-                    <div class="list-section">
-                        <p class="list-header">Built with</p>
-                        <ul class="chips">
-                            <li>Swift</li><li>SwiftUI</li><li>SwiftData</li><li>CloudKit</li><li>WidgetKit</li><li>App Intents</li><li>Foundation Models</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="closing page">
-            <img class="app-icon reveal" src="../../AppIcons/NewsFeeder-current.png" alt="">
-            <h2 class="title reveal">A quieter place for the news you chose.</h2>
-            <div class="button-row reveal">
-                <span class="badge badge-dot">Coming soon to the App Store</span>
-                <a class="btn btn-bordered" href="../../index.html#projects">More projects</a>
-            </div>
+        <!-- Closing -->
+        <section class="block closing" data-theme="light">
+            <img class="app-icon" src="../../AppIcons/NewsFeeder-current.png" alt="" data-flow>
+            <h2 class="headline" data-flow>A quieter place for the news you chose.</h2>
+            <p class="status" data-flow>Coming soon to the App Store</p>
+            <nav class="next" aria-label="More projects">
+                <a href="../../index.html#work">← All work</a>
+                <a href="../PS/PayScope.html">Next: PayScope →</a>
+            </nav>
         </section>
     </main>
-
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <a href="../../index.html">Dyonisos Fergadiotis</a>
-            <span>NewsFeeder · © <span data-year>2026</span></span>
-        </div>
-    </footer>
 </body>
 
 </html>
