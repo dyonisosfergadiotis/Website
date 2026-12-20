@@ -138,24 +138,71 @@
         toggle?.setAttribute('aria-expanded', 'false');
     }));
 
-    // Type the surname letter by letter, once, after the page has settled.
-    document.querySelectorAll('[data-type]').forEach((el) => {
-        if (reduced) return;
-        const text = el.textContent;
-        el.textContent = '';
-        let i = 0;
-        const next = () => {
-            el.textContent = text.slice(0, ++i);
-            if (i < text.length) setTimeout(next, 70 + Math.random() * 70);
+    // Terminal moment in the hero: "whoami" is typed, the first name appears
+    // as its output, then the surname is typed. The caret follows the typing.
+    const typers = [...document.querySelectorAll('[data-type]')]
+        .sort((x, y) => Number(x.dataset.type) - Number(y.dataset.type));
+    const caret = document.querySelector('.caret');
+    const heroName = document.querySelector('.hero-name');
+    if (typers.length && !reduced) {
+        const texts = typers.map((el) => el.textContent);
+        typers.forEach((el) => { el.textContent = ''; });
+        heroName?.classList.add('is-awaiting');
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        (async () => {
+            for (let n = 0; n < typers.length; n += 1) {
+                const el = typers[n];
+                if (caret) el.after(caret);
+                await wait(n === 0 ? 600 : 380);
+                for (let i = 1; i <= texts[n].length; i += 1) {
+                    el.textContent = texts[n].slice(0, i);
+                    await wait(65 + Math.random() * 75);
+                }
+                if (n === 0) {
+                    await wait(260);
+                    heroName?.classList.remove('is-awaiting');
+                }
+            }
+        })();
+    }
+
+    // Labels "decode" from random glyphs when they scroll into view.
+    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>_#*';
+    const decode = (el) => {
+        const start = performance.now();
+        const duration = 520;
+        const step = (now) => {
+            const target = el._target ?? el.textContent;
+            const t = Math.min(1, (now - start) / duration);
+            const fixed = Math.floor(target.length * t);
+            el.textContent = target.split('').map((ch, i) => (
+                i < fixed || ch === ' ' ? ch : glyphs[Math.floor(Math.random() * glyphs.length)]
+            )).join('');
+            if (t < 1) requestAnimationFrame(step);
+            else { el.textContent = target; el._target = null; }
         };
-        setTimeout(next, 700);
-    });
+        el._target = el.textContent;
+        requestAnimationFrame(step);
+    };
+    if (!reduced && 'IntersectionObserver' in window) {
+        const labels = [...document.querySelectorAll('.label')]
+            .filter((el) => el.children.length === 0 && !el.closest('.hero-meta, .print-only, .statement-line'));
+        const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+            decode(entry.target);
+        }), { threshold: 0.6 });
+        labels.forEach((el) => io.observe(el));
+    }
 
     // Language: English is written in the HTML, German sits in data-de.
     const translatable = [...document.querySelectorAll('[data-de]')];
     translatable.forEach((el) => { el._en = el.innerHTML; });
     const setLang = (lang) => {
-        translatable.forEach((el) => { el.innerHTML = lang === 'de' ? el.dataset.de : el._en; });
+        translatable.forEach((el) => {
+            el.innerHTML = lang === 'de' ? el.dataset.de : el._en;
+            if (el._target) el._target = el.textContent;
+        });
         document.documentElement.lang = lang;
         document.querySelectorAll('[data-lang]').forEach((button) => {
             button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
