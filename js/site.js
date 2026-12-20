@@ -261,9 +261,8 @@
         button.addEventListener('click', () => setLang(button.dataset.lang));
     });
 
-    // Appearance: one button cycles auto (follow the system) → light → dark.
+    // Appearance: one button cycles auto (follow the system), light and dark.
     const schemeToggle = document.querySelector('[data-scheme-toggle]');
-    const schemeOrder = ['auto', 'light', 'dark'];
     const schemeNames = {
         en: { auto: 'automatic', light: 'light', dark: 'dark' },
         de: { auto: 'automatisch', light: 'hell', dark: 'dunkel' },
@@ -287,9 +286,14 @@
     };
     setScheme(root.dataset.scheme || 'auto');
     root.addEventListener('langchange', labelScheme);
+    // From auto, the first tap always goes to the opposite of what the system
+    // shows, so every tap visibly changes something: auto → opposite → same → auto.
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
     schemeToggle?.addEventListener('click', () => {
-        const next = schemeOrder[(schemeOrder.indexOf(schemeToggle.dataset.mode) + 1) % schemeOrder.length];
-        setScheme(next);
+        const system = systemDark.matches ? 'dark' : 'light';
+        const opposite = system === 'dark' ? 'light' : 'dark';
+        const mode = schemeToggle.dataset.mode;
+        setScheme(mode === 'auto' ? opposite : mode === opposite ? system : 'auto');
     });
 
     // "Save as PDF" prints the CV layout.

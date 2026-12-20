@@ -24,13 +24,13 @@
         // Apply a saved appearance before first paint (auto = follow the system).
         try { var s = localStorage.getItem('scheme'); if (s === 'light' || s === 'dark') document.documentElement.dataset.scheme = s; } catch (e) {}
     </script>
-    <link rel="stylesheet" href="css/site.css?v=20261220-viz3">
+    <link rel="stylesheet" href="css/site.css?v=20261220-modes2">
     <link rel="icon" type="image/svg+xml" href="icon/favicon.svg?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="icon/favicon-32x32.png?v=3">
     <link rel="icon" type="image/png" sizes="16x16" href="icon/favicon-16x16.png?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="icon/apple-touch-icon.png?v=3">
     <link rel="manifest" href="icon/site.webmanifest">
-    <script src="js/site.js?v=20261220-viz3" defer></script>
+    <script src="js/site.js?v=20261220-modes2" defer></script>
 </head>
 
 <body>
@@ -81,7 +81,7 @@
         </section>
 
         <!-- 2 · Statement -->
-        <section class="statement" data-scene data-theme="dark" style="--len: 300">
+        <section class="statement" data-scene data-theme="light" style="--len: 300">
             <div class="stage">
                 <span class="label comment" data-de="Wie ich arbeite">How I work</span>
                 <p class="statement-line" data-step="0 0.34"><span class="label">01 / 03</span><span data-de="Der Support hat mir gezeigt, wo Software Menschen im Stich lässt.">Support taught me where software fails people.</span></p>
@@ -210,7 +210,7 @@
         </section>
 
         <!-- 4 · Contact -->
-        <section class="block contact" id="contact" data-theme="dark">
+        <section class="block contact" id="contact" data-theme="light">
             <div class="wrap">
                 <h2 data-flow><span data-de="Schreib mir.">Let’s talk.</span></h2>
                 <p class="lead muted" data-flow style="max-width: 640px; margin-top: 32px"><span data-de="Offen für Werkstudentenstellen, Praktika und Projekte rund um native Apple-Software und bessere Support-Werkzeuge.">Open to working-student roles, internships and projects around native Apple software and better support tooling.</span></p>
