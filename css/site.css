@@ -692,7 +692,15 @@ ol {
     color: var(--ink-2);
 }
 
-.cv-row p,
+.cv-row .cv-org {
+    margin-top: 2px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink);
+    opacity: 0.72;
+}
+
+.cv-row p:not(.cv-org),
 .cv-skill-groups p {
     margin-top: 4px;
     font-size: 0.9375rem;
@@ -1702,7 +1710,7 @@ ol {
         font-size: 11pt;
     }
 
-    .cv-row p,
+    .cv-row p:not(.cv-org),
     .cv-skill-groups p {
         font-size: 9.5pt;
     }
